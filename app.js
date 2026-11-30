@@ -198,6 +198,7 @@ function home() {
 
   <section><div class="wrap">${secHead('06 · ' + t('clients'), ar() ? 'براندات كبرت معايا' : 'Brands I’ve grown', ar() ? 'اضغط على أي واحدة' : 'tap one for its case')}
     <div class="stickers">${clientWall.map(([n, id], i) => `<a class="stk rv" style="--r:${tilt(i)};${clientsC[i % 3]}" href="#case-${id}">${n}</a>`).join('')}</div></div></section>
+  ${spotSection()}
   ${contactBlock()}</div>`;
 }
 /* Netflix-style art block */
@@ -280,6 +281,43 @@ function companyView(c) {
     ${kids.length ? blk(ar() ? `الشركات تحت ${c.name}` : `Companies under ${c.name}`, `<div class="pols kids">${kids.map((k, i) => `<a class="pol rv" style="--r:${tilt(i)}" href="#co-${k.slug}"><span class="tape"></span><img loading="lazy" src="${k.photo}" alt=""><div class="cap"><b>${k.name}</b><span class="hand">${L(k.chapter)}</span></div></a>`).join('')}</div>`) : ''}
     ${blk(t('related'), `<div class="grid">${c.cases.map(byId).filter(Boolean).map(caseCard).join('')}</div>`)}<div class="blk"></div></div>${contactBlock()}</div>`;
 }
+/* ---------- spotlight: pull the cord, the stage light hits the call-to-action ---------- */
+function spotSection() {
+  const A = ar();
+  return `<section class="spot" id="spot"><div class="sp-stage">
+    <div class="sp-rig"><span class="sp-bar"></span><div class="sp-lamp"><i></i></div></div>
+    <button class="sp-cord" id="spCord" type="button" aria-pressed="false" aria-label="${A ? 'شغّل النور' : 'Turn the light on'}"><span class="sp-line"></span><span class="sp-knob"></span></button>
+    <span class="sp-hint hand">${A ? 'اسحب الحبل ↓' : 'pull the cord ↓'}</span>
+    <div class="sp-beam"></div><div class="sp-floor"></div>
+    <div class="sp-card"><p class="kick">${A ? 'تحت الضوء' : 'In the spotlight'}</p>
+      <h2 class="disp">${A ? 'خلّي براندك<br>تحت الضوء.' : 'Put your brand<br>in the spotlight.'}</h2>
+      <p>${A ? 'الإعلان الكويس زي المشهد الكويس: ضوء على الحاجة الصح، في اللحظة الصح، قدام الناس الصح. خلّينا نشوف براندك محتاج إيه.' : 'A good ad works like a good scene: light on the right thing, at the right moment, in front of the right people. Let’s see what your brand needs.'}</p>
+      <div class="sp-cta"><a class="btn" href="${waLink(A ? 'أهلاً أنس، عايز أحجز استشارة.' : 'Hi Anas, I’d like to book a consultation.')}" target="_blank" rel="noopener">${A ? 'احجز استشارتك' : 'Book a consultation'} →</a><a class="btn o" href="#work">${t('allWork')}</a></div></div>
+  </div></section>`;
+}
+let spCtx;
+function spClick(on) {
+  try { spCtx = spCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = spCtx.createOscillator(), g = spCtx.createGain(), n = spCtx.currentTime;
+    o.type = 'square'; o.frequency.setValueAtTime(on ? 1800 : 1200, n); o.frequency.exponentialRampToValueAtTime(on ? 600 : 400, n + .05);
+    g.gain.setValueAtTime(.05, n); g.gain.exponentialRampToValueAtTime(.0001, n + .07); o.connect(g).connect(spCtx.destination); o.start(n); o.stop(n + .08); } catch {}
+}
+function spInit() {
+  const sec = document.getElementById('spot'), cord = document.getElementById('spCord'); if (!sec || !cord) return;
+  const knob = cord.querySelector('.sp-knob'), line = cord.querySelector('.sp-line');
+  let on = false, sy = null, dy = 0, used = false;
+  const set = v => { on = v; sec.classList.toggle('on', on); cord.setAttribute('aria-pressed', on); cord.setAttribute('aria-label', on ? (ar() ? 'اطفي النور' : 'Turn the light off') : (ar() ? 'شغّل النور' : 'Turn the light on')); spClick(on); used = true; sec.classList.remove('hint'); };
+  const pull = y => { dy = Math.max(0, Math.min(90, y)); knob.style.transform = `translateY(${dy}px)`; line.style.transform = `scaleY(${1 + dy / 120})`; };
+  const release = () => { cord.classList.add('spring'); knob.style.transform = ''; line.style.transform = ''; setTimeout(() => cord.classList.remove('spring'), 600); cord.classList.add('swing'); setTimeout(() => cord.classList.remove('swing'), 1200); };
+  cord.addEventListener('pointerdown', e => { sy = e.clientY; dy = 0; try { cord.setPointerCapture(e.pointerId); } catch {} cord.classList.remove('spring'); });
+  cord.addEventListener('pointermove', e => { if (sy != null) pull(e.clientY - sy); });
+  const end = () => { if (sy == null) return; const moved = dy; sy = null; release(); if (moved > 40 || moved < 6) set(!on); };
+  cord.addEventListener('pointerup', end); cord.addEventListener('pointercancel', () => { sy = null; release(); });
+  cord.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pull(60); setTimeout(() => { release(); set(!on); }, 160); } });
+  cord.addEventListener('click', e => e.preventDefault());
+  const io2 = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { setTimeout(() => { if (!used && document.body.contains(sec)) sec.classList.add('hint'); }, 1800); io2.disconnect(); } }), { threshold: .5 });
+  io2.observe(sec);
+}
+
 const waLink = msg => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(msg)}`;
 const contactBlock = () => `<section class="contact" id="contact"><div class="wrap">${marks().replace('class="marks"', 'class="marks" style="justify-content:flex-start;margin-bottom:20px"')}
   <h2 class="disp">${ar() ? 'يلا نعمل<br><em>حاجة تسيب أثر.</em>' : 'LET’S CREATE<br><em>SOMETHING IMPACTFUL.</em>'}</h2>
@@ -450,7 +488,7 @@ const curtain = document.getElementById('curtain');
 let first = true;
 function render(html, key) {
   try { hiAudio && hiAudio.pause(); } catch {}
-  const swap = () => { app.innerHTML = html; paintNav(key); window.scrollTo(0, 0); reveal(); cfInit(); tvInit(); loadTestimonials(); hiInit(); aboutUpdate(); };
+  const swap = () => { app.innerHTML = html; paintNav(key); window.scrollTo(0, 0); reveal(); cfInit(); tvInit(); loadTestimonials(); hiInit(); aboutUpdate(); spInit(); };
   if (first || matchMedia('(prefers-reduced-motion: reduce)').matches) { first = false; swap(); return; }
   curtain.classList.remove('go'); void curtain.offsetWidth; curtain.classList.add('go'); setTimeout(swap, 420); setTimeout(() => curtain.classList.remove('go'), 1000);
 }
