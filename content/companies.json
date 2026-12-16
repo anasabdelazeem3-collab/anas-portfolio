@@ -1,6 +1,43 @@
 {
   "companies": [
     {
+      "slug": "scalen",
+      "name": "SCALEN",
+      "chapter": {
+        "en": "Global stories",
+        "ar": "حكايات عالمية"
+      },
+      "photo": "assets/companies/scalen.jpg",
+      "logo": null,
+      "role": {
+        "en": "Media Buyer — Scalen Marketing Agency",
+        "ar": "ميديا باير — سكيلن للتسويق"
+      },
+      "period": {
+        "en": "November 2026 – Present",
+        "ar": "نوفمبر ٢٠٢٦ – الآن"
+      },
+      "place": {
+        "en": "Remote · USA, Canada, UK & Europe",
+        "ar": "عن بُعد · أمريكا وكندا وبريطانيا وأوروبا"
+      },
+      "points": [
+        {
+          "en": "High-ticket medical tourism for Turkish clinics (dental implants, All-on-4/6, Hollywood Smile), targeting patients in the USA, Canada, the UK and Europe.",
+          "ar": "سياحة علاجية هاي تيكت لعيادات تركية (زراعة أسنان، All-on-4/6، هوليوود سمايل)، بتستهدف مرضى في أمريكا وكندا وبريطانيا وأوروبا."
+        },
+        {
+          "en": "WhatsApp lead campaigns on Meta, lead qualification in the CRM, and daily and monthly reports per market.",
+          "ar": "حملات ليدز واتساب على ميتا، وتأهيل الليدز على الـ CRM، وتقارير يومية وشهرية لكل سوق."
+        },
+        {
+          "en": "Video ad scripts and creative direction for each market.",
+          "ar": "سكريبتات إعلانات الفيديو والكريتيف دايركشن لكل سوق."
+        }
+      ],
+      "cases": []
+    },
+    {
       "slug": "e-cart",
       "name": "E-CART",
       "chapter": {
@@ -8,17 +45,18 @@
         "ar": "حكايات النمو"
       },
       "photo": "assets/companies/ecart.jpg",
+      "logo": "assets/logos/ecart.png",
       "role": {
         "en": "Creative Strategist — E-Cart Solutions & Academy",
         "ar": "مخطط استراتيجي إبداعي — إي كارت سوليوشنز والأكاديمية"
       },
       "period": {
-        "en": "May 2026 – Present",
-        "ar": "مايو ٢٠٢٦ – الآن"
+        "en": "May 2026 – October 2026",
+        "ar": "مايو ٢٠٢٦ – أكتوبر ٢٠٢٦"
       },
       "place": {
-        "en": "Remote",
-        "ar": "عن بُعد"
+        "en": "Hybrid · Mansoura",
+        "ar": "هايبرد · المنصورة"
       },
       "points": [
         {
@@ -47,13 +85,14 @@
         "ar": "حكايات التسويق"
       },
       "photo": "assets/companies/alahly.jpg",
+      "logo": "assets/logos/alahly.png",
       "role": {
         "en": "Marketing Specialist (In-House) — Al Ahly Marketing Agency",
         "ar": "أخصائي تسويق — وكالة الأهلي للتسويق"
       },
       "period": {
-        "en": "April 2025 – April 2026",
-        "ar": "أبريل ٢٠٢٥ – أبريل ٢٠٢٦"
+        "en": "March 2025 – April 2026",
+        "ar": "مارس ٢٠٢٥ – أبريل ٢٠٢٦"
       },
       "place": {
         "en": "Saudi Arabia",
@@ -87,13 +126,14 @@
         "ar": "حكايات رقمية"
       },
       "photo": "assets/companies/azzrak.jpg",
+      "logo": "assets/logos/azzrak.png",
       "role": {
-        "en": "Media Buyer (Mid-Level) — Azzrak",
-        "ar": "ميديا باير — أزرك"
+        "en": "Media Buyer (promoted from Junior) — Azzrak",
+        "ar": "ميديا باير (اترقّيت من جونيور) — أزرك"
       },
       "period": {
-        "en": "2024 – March 2025",
-        "ar": "٢٠٢٤ – مارس ٢٠٢٥"
+        "en": "April 2024 – March 2025",
+        "ar": "أبريل ٢٠٢٤ – مارس ٢٠٢٥"
       },
       "place": {
         "en": "Remote",
@@ -101,8 +141,8 @@
       },
       "points": [
         {
-          "en": "Paid campaigns on TikTok, Snapchat, Google and Meta for private products and Darb Shipping.",
-          "ar": "حملات مدفوعة على تيك توك وسناب وجوجل وميتا لمنتجات خاصة ولدرب شيبينج."
+          "en": "Paid campaigns on TikTok, Snapchat and Meta for private products and Darb Shipping.",
+          "ar": "حملات مدفوعة على تيك توك وسناب وميتا لمنتجات خاصة ولدرب شيبينج."
         },
         {
           "en": "Budget management focused on cost-efficiency and return.",
@@ -128,31 +168,34 @@
         "ar": "حكايات التحويل"
       },
       "photo": "assets/companies/moharb.jpg",
+      "logo": "assets/logos/moharb.png",
       "role": {
         "en": "Lead Generation Specialist — Moharb Corporation",
         "ar": "أخصائي توليد عملاء — مؤسسة محارب"
       },
       "period": {
-        "en": "2026 – Present",
-        "ar": "٢٠٢٦ – الآن"
+        "en": "May 2026 – Present",
+        "ar": "مايو ٢٠٢٦ – الآن"
       },
       "place": {
-        "en": "Saudi Arabia",
-        "ar": "السعودية"
+        "en": "Remote · Saudi market",
+        "ar": "عن بُعد · السوق السعودي"
       },
       "points": [
         {
-          "en": "Lead-generation funnels on Meta, Google and TikTok for the Saudi market.",
-          "ar": "فانلز توليد عملاء على ميتا وجوجل وتيك توك للسوق السعودي."
+          "en": "Lead generation for a digital-marketing service in Saudi Arabia: WhatsApp message funnels on Meta.",
+          "ar": "توليد عملاء لخدمة تسويق رقمي في السعودية: فانلز رسائل واتساب على ميتا."
         },
         {
-          "en": "Audience, creative and landing-page strategy aimed at lead quality.",
-          "ar": "استراتيجية جمهور وكريتيف وصفحات هبوط هدفها جودة الليد."
+          "en": "Lead quality first: tracking per ad, lead distribution and follow-up in the CRM.",
+          "ar": "جودة الليد أولًا: تتبع لكل إعلان، وتوزيع الليدز ومتابعتها على الـ CRM."
+        },
+        {
+          "en": "Daily spend tracking, plus weekly and monthly performance reports. Results will be added here when the role ends.",
+          "ar": "متابعة يومية للصرف، وتقارير أداء أسبوعية وشهرية. النتايج هتتضاف هنا بعد ما الشغل يخلص."
         }
       ],
-      "cases": [
-        "ecom-store-2025"
-      ]
+      "cases": []
     },
     {
       "slug": "seet",
@@ -163,6 +206,7 @@
         "ar": "حكايات إبداعية"
       },
       "photo": "assets/companies/seet.jpg",
+      "logo": "assets/logos/seet.svg",
       "role": {
         "en": "Business Development & Paid Ads Specialist — Seet / SMT",
         "ar": "تطوير أعمال وإعلانات مدفوعة — صيت / SMT"
@@ -197,17 +241,18 @@
         "ar": "الأهلي وصيت تحت سقف واحد"
       },
       "photo": "assets/companies/tag.jpg",
+      "logo": null,
       "role": {
-        "en": "Media Buyer & Lead Generation — TAG group (Al-Ahly Marketing Agency · Seet / SMT)",
-        "ar": "ميديا باير وتوليد عملاء — مجموعة TAG (وكالة الأهلي للتسويق · صيت / SMT)"
+        "en": "Media Buyer In-House (Lead Generation) — TAG Creative Hub (Al-Ahly Marketing Agency · Seet / SMT)",
+        "ar": "ميديا باير إن هاوس (توليد عملاء) — TAG Creative Hub (وكالة الأهلي للتسويق · صيت / SMT)"
       },
       "period": {
-        "en": "April 2025 – April 2026",
-        "ar": "أبريل ٢٠٢٥ – أبريل ٢٠٢٦"
+        "en": "March 2025 – April 2026",
+        "ar": "مارس ٢٠٢٥ – أبريل ٢٠٢٦"
       },
       "place": {
-        "en": "Saudi Arabia",
-        "ar": "السعودية"
+        "en": "On-site · Egypt (Saudi clients)",
+        "ar": "من المكتب · مصر (عملاء في السعودية)"
       },
       "children": [
         "al-ahly",
@@ -219,8 +264,8 @@
           "ar": "دور واحد تحت مظلة TAG: وكالة الأهلي للتسويق وصيت / SMT الاتنين شركات تابعة لـ TAG."
         },
         {
-          "en": "End-to-end lead generation on Snapchat, Meta, TikTok and Google — from copy and launch to sales follow-up and CRM.",
-          "ar": "توليد عملاء من الأول للآخر على سناب وميتا وتيك توك وجوجل — من كتابة الإعلان والإطلاق لحد متابعة السيلز والـ CRM."
+          "en": "End-to-end lead generation on Snapchat, Meta and TikTok — from copy and launch to sales follow-up and CRM.",
+          "ar": "توليد عملاء من الأول للآخر على سناب وميتا وتيك توك — من كتابة الإعلان والإطلاق لحد متابعة السيلز والـ CRM."
         },
         {
           "en": "Monthly performance reports for both companies: budget, leads, meetings and paying clients.",
@@ -236,8 +281,9 @@
     }
   ],
   "companyOrder": [
-    "e-cart",
+    "scalen",
     "mohareb",
+    "e-cart",
     "tag",
     "azraq"
   ],
@@ -254,7 +300,7 @@
       ],
       [
         "LinkedIn",
-        "https://www.linkedin.com/in/anas-abdelazeem-301b0a2a4/?locale=en"
+        "https://www.linkedin.com/in/anas-abdelazeem/"
       ],
       [
         "Facebook",

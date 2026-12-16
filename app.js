@@ -72,7 +72,7 @@ const metricGrid = obj => {
 /* ---------- case registry ---------- */
 const cases = [];
 const add = c => cases.push(c);
-add({ ...ecomStoreCase, kind: 'ecom', title: ecomStoreCase.headline, sub: L(ecomStoreCase.client), chips: ['TikTok', 'Meta', L(ecomStoreCase.period)],
+add({ ...ecomStoreCase, kind: 'ecom', title: ecomStoreCase.headline, sub: L(ecomStoreCase.client), role: { en: 'Freelance media buyer', ar: 'ميديا باير فريلانس' }, chips: ['Freelance', 'TikTok', 'Meta', L(ecomStoreCase.period)],
   kpis: { salesSAR: 973940, orders: 2390, roas: 8.08 }, metrics: { salesSAR: 973940, orders: 2390, spendSAR: 120505.72, roas: 8.08, growth: 3.0272 } });
 leadGenCases.forEach(c => add({ ...c, kind: 'leadgen', title: c.headline, sub: c.client, chips: [c.platform, L(c.period)], kpis: c.metrics }));
 ecommerceCases.forEach(c => add({ ...c, kind: 'ecom', title: c.headline, sub: c.client, chips: [L(c.niche), L(c.period)], kpis: c.metrics }));
@@ -146,14 +146,31 @@ const blk = (title, html) => html ? `<div class="blk"><h2>${title}</h2>${html}</
 const marks = () => `<div class="marks"><span class="spin c-o">✸</span><span class="spin r c-p">✦</span><span class="spin p c-l">✳</span></div>`;
 const secHead = (kick, title, note) => `<div class="sec-h rv"><div><p class="kick c-o">${kick}</p><h2 class="disp h2">${title}</h2></div>${note ? `<p class="hand">${note}</p>` : ''}</div>`;
 
+/* ---------- markets: flat 2D flags (inline SVG — emoji flags don't render on Windows) ---------- */
+const st = (cx, cy, r) => { let d = ''; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r * .45 : r; d += (k ? 'L' : 'M') + (cx + q * Math.cos(a)).toFixed(2) + ' ' + (cy + q * Math.sin(a)).toFixed(2); } return d + 'Z'; };
+const FLAGS = {
+  eg: '<rect width="30" height="20" fill="#000"/><rect width="30" height="13.34" fill="#fff"/><rect width="30" height="6.67" fill="#ce1126"/><path d="M15 7.6l1.6 1.3-.4 2.3H13.8l-.4-2.3z" fill="#c09300"/>',
+  sa: '<rect width="30" height="20" fill="#006c35"/><path d="M8 7.2h14M9 9h12M10.5 10.8h9" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><path d="M8.5 14h12.5l-1.2 1" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round"/>',
+  us: '<rect width="30" height="20" fill="#fff"/>' + [0, 2, 4, 6, 8, 10, 12].map(i => `<rect y="${(i * 20 / 13).toFixed(2)}" width="30" height="${(20 / 13).toFixed(2)}" fill="#b22234"/>`).join('') + '<rect width="12" height="10.77" fill="#3c3b6e"/>' + [0, 1, 2, 3].map(r => [0, 1, 2, 3, 4].map(c => `<circle cx="${1.4 + c * 2.3 + (r % 2) * 1.15}" cy="${1.5 + r * 2.5}" r=".55" fill="#fff"/>`).join('')).join(''),
+  ca: '<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4.2l1 2 1.6-.6-.6 3 1.9-1.3.5 1.2 1.9-.3-.6 1.9.8.4-3.1 2.4.4 1.2-3.3-.4V16h-1v-2.3l-3.3.4.4-1.2-3.1-2.4.8-.4-.6-1.9 1.9.3.5-1.2 1.9 1.3-.6-3 1.6.6z" fill="#d52b1e"/>',
+  uk: '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/>',
+  eu: '<rect width="30" height="20" fill="#039"/>' + Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<path d="${st(15 + 6 * Math.cos(a), 10 + 6 * Math.sin(a), 1)}" fill="#fc0"/>`; }).join(''),
+};
+const flag = k => `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[k]}</svg>`;
+const MARKETS = [['eg', 'Egypt', 'مصر'], ['sa', 'Saudi Arabia', 'السعودية'], ['us', 'USA', 'أمريكا'], ['ca', 'Canada', 'كندا'], ['uk', 'UK', 'بريطانيا'], ['eu', 'Europe', 'أوروبا']];
+const marketsBlock = () => `<div class="mkts"><h3>${ar() ? 'الأسواق' : 'MARKETS'}</h3><ul>${MARKETS.map(([k, en, a]) => `<li>${flag(k)}<span>${ar() ? a : en}</span></li>`).join('')}</ul>
+  <p class="hand">${ar() ? 'عيادات تركية ← مرضى من أمريكا وأوروبا' : 'Turkish clinics → patients in the USA & Europe'}</p></div>`;
+// shortcut: TAG and Scalen have no logo file yet (logo: null) — drop the file in assets/logos/ and set `logo` in data/companies.js.
+const coLogo = c => c.logo ? `<span class="co-logo"><img src="${c.logo}" alt="${c.name} logo" loading="lazy"></span>` : '';
+
 /* ---------- home ---------- */
 function home() {
   const roles = [['✸', 'Creative Strategist', 'مخطط استراتيجي إبداعي'], ['◎', 'Lead Generation', 'توليد العملاء'], ['↗', 'Performance Marketing', 'تسويق الأداء'],
     ['✎', 'Content & Storytelling', 'المحتوى والحكي'], ['✦', 'Actor', 'ممثل']];
-  const skills = [['Meta', '#1877f2'], ['Snap', '#f7c600'], ['TikTok', '#111'], ['Google', '#ea4335'], ['CRM', '#3a044f'], ['Canva', '#7d2ae8'], ['AI', '#f29423'], ['Shopify', '#5e8e3e']];
+  const skills = [['Meta', '#1877f2'], ['Snap', '#f7c600'], ['TikTok', '#111'], ['GA4', '#e37400'], ['CRM', '#3a044f'], ['Canva', '#7d2ae8'], ['AI', '#f29423'], ['Shopify', '#5e8e3e']];
   const tickets = [[`$${compact(totals.salesUSD)}`, ar() ? 'مبيعات (متاجر + ليدز)' : 'sales generated (stores + leads)'], [`${nf(Math.floor(totals.orders / 100) * 100)}+`, ar() ? 'طلب' : 'orders'],
     [`${nf(Math.floor(totals.leads / 100) * 100)}+`, ar() ? 'ليد' : 'leads'], [`$${compact(totals.adSpendUSD)}`, ar() ? 'إجمالي الصرف الإعلاني' : 'total ad spend managed']];
-  const mq = (ar() ? ['مخطط استراتيجي', 'توليد عملاء', 'مسوق رقمي', 'صانع محتوى', 'ممثل'] : ['Creative strategist', 'Lead generation', 'Digital marketer', 'Content creator', 'Actor'])
+  const mq = (ar() ? ['مخطط استراتيجي', 'مسوق أداء', 'توليد عملاء', 'مسوق رقمي', 'صانع محتوى', 'ممثل'] : ['Creative strategist', 'Performance marketer', 'Lead generation', 'Digital marketer', 'Content creator', 'Actor'])
     .map(w => `<span>${w}</span><em>✸</em>`).join('');
   const cf = featuredIds.concat(['seet-crm-pipeline', 'maysara', 'sheis', 'roof-pyramisa', 'alahly-matrix-lead-magnet']).filter((v, i, a) => a.indexOf(v) === i).map(byId).filter(Boolean);
   const clientsC = ['--c:var(--orange)', '--c:var(--lav)', '--c:var(--purple)'];
@@ -170,11 +187,13 @@ function home() {
         <p class="hi-p" data-ty="2">${esc(HELLO()[2])}</p><button class="hi-snd" id="hiSnd" type="button" hidden>🔊 ${ar() ? 'اسمعني' : 'Hear me'}</button>
         <div class="hero-cta" style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="#work">${t('explore')} →</a><a class="btn o" href="#contact">${t('talk')}</a><a class="btn cv" href="${contact.cv}" download="Anas_Abdelazeem_CV.pdf">⤓ ${ar() ? 'نزل السي في' : 'Download CV'}</a></div></div>
       <div class="side rv"><div><h3>${ar() ? 'الأدوات' : 'SKILLS'}</h3><div class="skills">${skills.map(([n, c]) => `<span class="skill" style="background:${c}">${n}</span>`).join('')}</div></div>
+        ${marketsBlock()}
         <div><h3>${ar() ? 'الخبرات' : 'EXPERIENCE'}</h3><ul class="xp">${topCos.map(c => `<li><b>${c.name}${c.children ? ` <small>(${c.children.map(k => coBy(k).name).join(' · ')})</small>` : ''}</b><span>${L(c.period)}</span></li>`).join('')}</ul></div></div>
     </div>
   </div>
   <div class="strip"><div class="strip-band"><div class="marquee">${mq}${mq}${mq}${mq}</div></div>
-    <img class="sticker" src="assets/hero/cutout-anas.png" alt="${ar() ? 'أنس عبد العظيم' : 'Anas Abdelazeem'}"></div>
+    <img class="sticker" src="assets/hero/cutout-anas.png" alt="${ar() ? 'أنس عبد العظيم' : 'Anas Abdelazeem'}">
+    <img class="sticker ch ch1" src="assets/hero/char-glasses.webp" alt="" loading="lazy"><img class="sticker ch ch2" src="assets/hero/char-tired.webp" alt="" loading="lazy"><img class="sticker ch ch3" src="assets/hero/char-coffee.webp" alt="" loading="lazy"></div>
   <div class="wrap"><div class="tickets">${tickets.map(([v, l], i) => `<div class="ticket rv" style="--r:${tilt(i)}"><b>${v}</b><span>${l}</span></div>`).join('')}</div></div>
   </section>
 
@@ -189,8 +208,8 @@ function home() {
     <div class="cf-nav"><button data-cf="-1" aria-label="prev">←</button><button data-cf="1" aria-label="next">→</button></div><div class="cf-dots" id="cfd">${cf.map(() => '<i></i>').join('')}</div>
     <p style="text-align:center;margin-top:30px"><a class="btn" style="background:#fff;color:var(--ink);border-color:#fff" href="#work">${t('allWork')} →</a></p></div></section>
 
-  <section><div class="wrap">${secHead('03 · ' + t('exp'), t('expT'), ar() ? 'أربع محطات' : 'four chapters')}
-    <div class="pols">${topCos.map((c, i) => `<a class="pol rv ${c.children ? 'stack' : ''}" style="--r:${tilt(i + 1)}" href="#co-${c.slug}"><span class="tape"></span><img loading="lazy" src="${c.photo}" alt="">${c.children ? `<div class="subs">${c.children.map(k => `<span>${coBy(k).name}</span>`).join('')}</div>` : ''}<div class="cap"><b>${c.name}</b><span class="hand">${L(c.chapter)}</span></div></a>`).join('')}</div></div></section>
+  <section><div class="wrap">${secHead('03 · ' + t('exp'), t('expT'), ar() ? 'خمس محطات' : 'five chapters')}
+    <div class="pols">${topCos.map((c, i) => `<a class="pol rv ${c.children ? 'stack' : ''}" style="--r:${tilt(i + 1)}" href="#co-${c.slug}"><span class="tape"></span><img loading="lazy" src="${c.photo}" alt="">${c.children ? `<div class="subs">${c.children.map(k => `<span>${coBy(k).name}</span>`).join('')}</div>` : ''}<div class="cap"><b>${coLogo(c)}${c.name}</b><span class="hand">${L(c.chapter)}</span></div></a>`).join('')}</div></div></section>
 
   ${tvSection(artProjects)}
 
@@ -274,12 +293,12 @@ function companyView(c) {
   return `<div class="view"><div class="wrap ph-head co-head">
     <div><a class="back" href="${par ? '#co-' + par.slug : '#'}">← ${par ? par.name : t('back')}</a><p class="kick">${L(c.chapter)}</p><h1>${c.name}</h1><p>${esc(L(c.role))}</p>
       <div class="chips">${par ? `<a class="chip" style="background:var(--lav)" href="#co-${par.slug}">${ar() ? 'تابعة لـ' : 'Part of'} ${par.name}</a>` : ''}<span class="chip">${L(c.period)}</span><span class="chip">${L(c.place)}</span></div></div>
-    <a class="pol" style="--r:2deg"><span class="tape"></span><img src="${c.photo}" alt=""><div class="cap"><b>${c.name}</b><span class="hand">${L(c.chapter)}</span></div></a></div>
+    <a class="pol" style="--r:2deg"><span class="tape"></span><img src="${c.photo}" alt=""><div class="cap"><b>${coLogo(c)}${c.name}</b><span class="hand">${L(c.chapter)}</span></div></a></div>
   <div class="wrap">
     ${c.quote ? `<blockquote class="quote rv"><span class="spin c-o">✸</span><p>${esc(L(c.quote))}</p><cite class="hand">— Anas</cite></blockquote>` : ''}
     ${blk(t('story'), `<div class="story">${c.points.map(p => `<article class="rv"><p>${esc(L(p))}</p></article>`).join('')}</div>`)}
-    ${kids.length ? blk(ar() ? `الشركات تحت ${c.name}` : `Companies under ${c.name}`, `<div class="pols kids">${kids.map((k, i) => `<a class="pol rv" style="--r:${tilt(i)}" href="#co-${k.slug}"><span class="tape"></span><img loading="lazy" src="${k.photo}" alt=""><div class="cap"><b>${k.name}</b><span class="hand">${L(k.chapter)}</span></div></a>`).join('')}</div>`) : ''}
-    ${blk(t('related'), `<div class="grid">${c.cases.map(byId).filter(Boolean).map(caseCard).join('')}</div>`)}<div class="blk"></div></div>${contactBlock()}</div>`;
+    ${kids.length ? blk(ar() ? `الشركات تحت ${c.name}` : `Companies under ${c.name}`, `<div class="pols kids">${kids.map((k, i) => `<a class="pol rv" style="--r:${tilt(i)}" href="#co-${k.slug}"><span class="tape"></span><img loading="lazy" src="${k.photo}" alt=""><div class="cap"><b>${coLogo(k)}${k.name}</b><span class="hand">${L(k.chapter)}</span></div></a>`).join('')}</div>`) : ''}
+    ${c.cases.length ? blk(t('related'), `<div class="grid">${c.cases.map(byId).filter(Boolean).map(caseCard).join('')}</div>`) : ''}<div class="blk"></div></div>${contactBlock()}</div>`;
 }
 /* ---------- spotlight: pull the cord, the stage light hits the call-to-action ---------- */
 function spotSection() {
@@ -335,12 +354,12 @@ const contactBlock = () => `<section class="contact" id="contact"><div class="wr
 /* ---------- about: words light up as you scroll (reference: smooth scroll-linked reveal) ---------- */
 const ABOUT = () => ar() ? {
   k: 'نبذة عني',
-  t: 'من تلات سنين ببني حملات بهدف واحد: إني أحوّل الانتباه لـ*بيزنس* — *ليدز*، و*اجتماعات*، و*عقود*، و*مبيعات*. اشتغلت في الإيكومرس والليد جنريشن والمحتوى لبراندات في *مصر* و*السعودية*، ومسكت الشغل من *البريف* لحد *التقرير*. درست *علم الاجتماع* في جامعة المنصورة، وبمثّل من *٢٠١٧* — فبكتب لناس حقيقيين، وعارف إزاي أخليهم *يوقفوا* و*يسمعوا*.',
-  chips: [[12, 'قرارات مبنية على داتا'], [30, 'من البريف للتقرير'], [44, 'إحساس ممثل']]
+  t: 'من تلات سنين ببني حملات بهدف واحد: إني أحوّل الانتباه لـ*بيزنس* — *ليدز*، و*اجتماعات*، و*عقود*، و*مبيعات*. اشتغلت في الإيكومرس والليد جنريشن والمحتوى لبراندات في *مصر* و*السعودية* وأسواق دولية (*أمريكا* و*أوروبا*)، ومسكت الشغل من *البريف* لحد *التقرير*. درست *علم الاجتماع* في جامعة المنصورة، وبمثّل من *٢٠١٧* — فبكتب لناس حقيقيين، وعارف إزاي أخليهم *يوقفوا* و*يسمعوا*.',
+  chips: [[12, 'قرارات مبنية على داتا'], [34, 'من البريف للتقرير'], [48, 'إحساس ممثل']]
 } : {
   k: 'A bit about me',
-  t: 'For three years I’ve built campaigns with one goal: turning attention into *business* — *leads*, *meetings*, *contracts* and *sales*. I’ve worked across e-commerce, lead generation and content for brands in *Egypt* and *Saudi* *Arabia*, handling the work from the *brief* to the *report*. I studied *sociology* at Mansoura University and I’ve been acting since *2017* — so I write for real people, and I know how to make them *stop* and *listen*.',
-  chips: [[14, 'Decisions backed by data'], [38, 'From brief to report'], [56, 'An actor’s instinct']]
+  t: 'For three years I’ve built campaigns with one goal: turning attention into *business* — *leads*, *meetings*, *contracts* and *sales*. I’ve worked across e-commerce, lead generation and content for brands in *Egypt*, *Saudi* *Arabia* and international markets (*USA* & *Europe*), handling the work from the *brief* to the *report*. I studied *sociology* at Mansoura University and I’ve been acting since *2017* — so I write for real people, and I know how to make them *stop* and *listen*.',
+  chips: [[14, 'Decisions backed by data'], [44, 'From brief to report'], [62, 'An actor’s instinct']]
 };
 function aboutSection() {
   const a = ABOUT(); const words = a.t.split(' ');
