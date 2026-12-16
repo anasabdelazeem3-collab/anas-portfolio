@@ -185,14 +185,14 @@ function home() {
       <div class="rv hi"><h2 class="disp hi-t" data-ty="0">${esc(HELLO()[0])}</h2>
         <p class="lead hi-l" data-ty="1">${esc(HELLO()[1])}</p>
         <p class="hi-p" data-ty="2">${esc(HELLO()[2])}</p><button class="hi-snd" id="hiSnd" type="button" hidden>🔊 ${ar() ? 'اسمعني' : 'Hear me'}</button>
-        <div class="hero-cta" style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="#work">${t('explore')} →</a><a class="btn o" href="#contact">${t('talk')}</a><a class="btn cv" href="${contact.cv}" download="Anas_Abdelazeem_CV.pdf">⤓ ${ar() ? 'نزل السي في' : 'Download CV'}</a></div></div>
+        <div class="hero-cta" style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="#work">${t('explore')} →</a><a class="btn o" href="#contact">${t('talk')}</a><a class="btn cv" href="${contact.cv}" download="Anas_Abdelazeem_CV.pdf">⤓ ${ar() ? 'نزل السي في' : 'Download CV'}</a></div>
+        ${marketsBlock()}</div>
       <div class="side rv"><div><h3>${ar() ? 'الأدوات' : 'SKILLS'}</h3><div class="skills">${skills.map(([n, c]) => `<span class="skill" style="background:${c}">${n}</span>`).join('')}</div></div>
-        ${marketsBlock()}
         <div><h3>${ar() ? 'الخبرات' : 'EXPERIENCE'}</h3><ul class="xp">${topCos.map(c => `<li><b>${c.name}${c.children ? ` <small>(${c.children.map(k => coBy(k).name).join(' · ')})</small>` : ''}</b><span>${L(c.period)}</span></li>`).join('')}</ul></div></div>
     </div>
   </div>
   <div class="strip"><div class="strip-band"><div class="marquee">${mq}${mq}${mq}${mq}</div></div>
-    <img class="sticker" src="assets/hero/cutout-anas.png" alt="${ar() ? 'أنس عبد العظيم' : 'Anas Abdelazeem'}">
+    <img class="sticker ch ch0" src="assets/hero/char-main.webp" alt="${ar() ? 'أنس عبد العظيم' : 'Anas Abdelazeem'}">
     <img class="sticker ch ch1" src="assets/hero/char-glasses.webp" alt="" loading="lazy"><img class="sticker ch ch2" src="assets/hero/char-tired.webp" alt="" loading="lazy"><img class="sticker ch ch3" src="assets/hero/char-coffee.webp" alt="" loading="lazy"></div>
   <div class="wrap"><div class="tickets">${tickets.map(([v, l], i) => `<div class="ticket rv" style="--r:${tilt(i)}"><b>${v}</b><span>${l}</span></div>`).join('')}</div></div>
   </section>
@@ -427,10 +427,11 @@ async function loadTestimonials() {
     if (!tstCache) { const r = await fetch('/api/testimonials', { headers: { accept: 'application/json' } }); tstCache = r.ok ? (await r.json()).items || [] : []; }
   } catch { tstCache = []; }
   if (!tstCache.length || !document.body.contains(el)) return;
-  el.innerHTML = `<div class="wrap">${secHead('05 · ' + (ar() ? 'قالوا عن الشغل' : 'Kind words'), ar() ? 'من ناس اشتغلت معاهم' : 'From people I’ve worked with', '')}
-    <div class="tsts">${tstCache.map((x, i) => `<figure class="tst rv in" style="--r:${tilt(i)}" dir="${x.lang === 'ar' ? 'rtl' : 'ltr'}"><span class="q">“</span><blockquote>${esc(x.message)}</blockquote>
-      <figcaption><b>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${esc(x.name)} ↗</a>` : esc(x.name)}</b>${x.role ? `<span>${esc(x.role)}</span>` : ''}${x.relation ? `<small>${esc(x.relation)}</small>` : ''}</figcaption></figure>`).join('')}</div></div>`;
+  el.innerHTML = `<div class="wrap">${secHead('05 · ' + (ar() ? 'قالوا عن الشغل' : 'Kind words'), ar() ? 'من ناس اشتغلت معاهم' : 'From people I’ve worked with', '').replace('sec-h rv', 'sec-h rv in')}
+    <div class="tsts" style="--n:${tstCache.length}"><div class="tst-track">${[0, 1].map(k => tstCache.map((x, i) => `<figure class="tst" style="--r:${tilt(i)};--d:${(i % 4) * .7}s"${k ? ' aria-hidden="true"' : ''} dir="${x.lang === 'ar' ? 'rtl' : 'ltr'}"><span class="q">“</span><blockquote>${esc(x.message)}</blockquote>
+      <figcaption><b>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${esc(x.name)} ↗</a>` : esc(x.name)}</b>${x.role ? `<span>${esc(x.role)}</span>` : ''}${x.relation ? `<small>${esc(x.relation)}</small>` : ''}</figcaption></figure>`).join('')).join('')}</div></div></div>`;
   el.hidden = false;
+  el.querySelector('.tsts').addEventListener('click', e => e.target.closest('.tst')?.classList.toggle('open'));
 }
 function recommendView() {
   const A = ar();

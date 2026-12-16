@@ -604,26 +604,30 @@ html,body{overflow-x:clip}
 .spot:not(.on) .sp-lamp{filter:brightness(.7)}
 @media (prefers-reduced-motion:reduce){.sp-card{filter:none;opacity:1}}
 
-/* markets: flat flags under the skills */
-.mkts h3{margin-top:22px}
-.mkts ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px;padding:0}
-.mkts li{list-style:none;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 6px 8px;font:800 11px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;text-align:center;box-shadow:3px 3px 0 var(--lav)}
-[dir=rtl] .mkts li{font-family:var(--body);text-transform:none;font-size:13px}
-.mkts .flag{width:42px;height:28px;border-radius:4px;box-shadow:0 0 0 1px rgba(21,16,24,.18)}
-.mkts .hand{margin:4px 0 0;font-size:18px;color:var(--purple);line-height:1.2}
+/* markets: flat flags under the hero buttons */
+.mkts{margin-top:28px}
+.mkts h3{font-family:var(--display);font-weight:900;font-size:18px;margin:0 0 10px}
+.mkts ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:0;max-width:600px}
+.mkts li{list-style:none;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 4px 8px;font:800 10px/1.15 var(--display);text-transform:uppercase;text-align:center;box-shadow:3px 3px 0 var(--lav)}
+[dir=rtl] .mkts li{font-family:var(--body);text-transform:none;font-size:12.5px}
+.mkts .flag{width:40px;height:27px;border-radius:4px;box-shadow:0 0 0 1px rgba(21,16,24,.18)}
+.mkts .hand{margin:10px 0 0;font-size:19px;color:var(--purple);line-height:1.2}
+@media (max-width:720px){.mkts{text-align:center}.mkts ul{grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:auto}}
 
-/* hero strip: the band sits in front, the characters stand behind it */
-.strip-band{z-index:3}
-.strip .sticker{z-index:1}
-.strip .sticker.ch{height:68%;bottom:24%;width:auto}
-.strip .ch1{left:14%;transform:translateX(-50%) rotate(-4deg);filter:drop-shadow(6px 0 0 var(--lav)) drop-shadow(-6px 0 0 var(--lav)) drop-shadow(0 6px 0 var(--lav)) drop-shadow(0 -6px 0 var(--lav)) drop-shadow(0 18px 24px rgba(0,0,0,.22))}
-.strip .ch2{left:63%;transform:translateX(-50%) rotate(3deg);filter:drop-shadow(6px 0 0 var(--purple)) drop-shadow(-6px 0 0 var(--purple)) drop-shadow(0 6px 0 var(--purple)) drop-shadow(0 -6px 0 var(--purple)) drop-shadow(0 18px 24px rgba(0,0,0,.22))}
-.strip .ch3{left:87%;transform:translateX(-50%) rotate(-3deg);filter:drop-shadow(6px 0 0 var(--orange)) drop-shadow(-6px 0 0 var(--orange)) drop-shadow(0 6px 0 var(--orange)) drop-shadow(0 -6px 0 var(--orange)) drop-shadow(0 18px 24px rgba(0,0,0,.22))}
-.strip>.sticker:not(.ch){left:38%}
+/* hero strip: four characters, same size, standing behind the band (their cut-off waist hides inside it) */
+.strip{height:clamp(380px,42vw,560px)}
+.strip .strip-band{z-index:3;bottom:14%}
+.strip .sticker.ch{z-index:1;height:72%;bottom:27%;width:auto;left:var(--x);transform:translateX(-50%) rotate(var(--rt,0deg));animation:none;
+  filter:drop-shadow(6px 0 0 var(--oc)) drop-shadow(-6px 0 0 var(--oc)) drop-shadow(0 6px 0 var(--oc)) drop-shadow(0 -6px 0 var(--oc)) drop-shadow(0 18px 24px rgba(0,0,0,.22))}
+.strip .ch1{--x:13%;--rt:-4deg;--oc:var(--lav)}
+.strip .ch0{--x:38%;--rt:-1deg;--oc:var(--orange)}
+.strip .ch2{--x:63%;--rt:3deg;--oc:var(--purple)}
+.strip .ch3{--x:87%;--rt:-3deg;--oc:var(--orange)}
 @media (max-width:720px){
-  .strip .sticker.ch{height:52%;bottom:22%}
-  .strip .ch1{left:13%}.strip .ch3{left:87%}.strip .ch2{display:none}
-  .strip>.sticker:not(.ch),[dir=rtl] .strip>.sticker:not(.ch){left:50%}
+  .strip{height:390px}
+  .strip .strip-band{bottom:14%}
+  .strip .sticker.ch,[dir=rtl] .strip .sticker.ch{height:62%;bottom:26%;left:var(--x)}
+  .strip .ch0,[dir=rtl] .strip .ch0{--x:50%}.strip .ch1{--x:12%}.strip .ch3{--x:88%}.strip .ch2{display:none}
 }
 
 /* company logos next to the name */
@@ -632,11 +636,20 @@ html,body{overflow-x:clip}
 .co-logo.txt{font:900 11px/1 var(--display);letter-spacing:.04em;color:var(--purple)}
 .pol .cap b{display:flex;align-items:center}
 @media (min-width:1001px){.pols:not(.kids){grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 20px}.pols:not(.kids) .pol .cap{flex-direction:column;align-items:flex-start;gap:4px}}
-.mkts{margin-bottom:22px}
-.mkts li{padding:8px 4px 7px;gap:5px;font-size:10px}
-.mkts .flag{width:36px;height:24px}
 .co-logo{height:38px;min-width:38px;padding:4px 9px;border-radius:10px}
 .co-logo img{height:26px;max-width:92px}
+
+/* testimonials: one row drifting slowly sideways; hover/tap pauses, tap a card to read it all */
+.tsts{display:block;overflow:hidden;margin:0 -20px;padding:30px 0 24px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tst-track{display:flex;gap:22px;width:max-content;align-items:flex-start;animation:tstmarq calc(var(--n) * 9s) linear infinite;direction:ltr}
+.tsts:hover .tst-track,.tsts:active .tst-track{animation-play-state:paused}
+.tst-track .tst{flex:0 0 320px;cursor:pointer;animation:tstbob 6s ease-in-out var(--d,0s) infinite}
+.tst-track .tst blockquote{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.tst-track .tst.open blockquote{-webkit-line-clamp:unset}
+@keyframes tstmarq{to{transform:translateX(-50%)}}
+@keyframes tstbob{0%,100%{transform:rotate(var(--r,0)) translateY(0)}50%{transform:rotate(calc(var(--r,0deg) * -1)) translateY(-8px)}}
+@media (max-width:720px){.tst-track .tst{flex-basis:78vw}.tsts{margin:0 -16px}}
+@media (prefers-reduced-motion:reduce){.tsts{overflow-x:auto}.tst-track,.tst-track .tst{animation:none}}
 </style><!--INLINE-CSS-END-->
 </head>
 <body>
