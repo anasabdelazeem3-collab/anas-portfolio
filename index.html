@@ -650,6 +650,16 @@ html,body{overflow-x:clip}
 @keyframes tstbob{0%,100%{transform:rotate(var(--r,0)) translateY(0)}50%{transform:rotate(calc(var(--r,0deg) * -1)) translateY(-8px)}}
 @media (max-width:720px){.tst-track .tst{flex-basis:78vw}.tsts{margin:0 -16px}}
 @media (prefers-reduced-motion:reduce){.tsts{overflow-x:auto}.tst-track,.tst-track .tst{animation:none}}
+
+/* skills: tool logos as small app tiles */
+.skills.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:1;background:#fff;border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--lav);padding:6px 4px;transition:transform .25s var(--ease)}
+.tool:hover{transform:translateY(-3px) rotate(-2deg)}
+.tool img{height:30px;width:30px;object-fit:contain}
+.tool em{height:30px;display:grid;place-items:center;font:900 13px/1 var(--display);font-style:normal;color:var(--ink)}
+.tool b{font:800 9.5px/1 var(--display);letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.tool em+b{display:none}
+.mkts img.flag{object-fit:cover}
 </style><!--INLINE-CSS-END-->
 </head>
 <body>

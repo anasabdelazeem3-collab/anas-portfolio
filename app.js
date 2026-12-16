@@ -150,13 +150,12 @@ const secHead = (kick, title, note) => `<div class="sec-h rv"><div><p class="kic
 const st = (cx, cy, r) => { let d = ''; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r * .45 : r; d += (k ? 'L' : 'M') + (cx + q * Math.cos(a)).toFixed(2) + ' ' + (cy + q * Math.sin(a)).toFixed(2); } return d + 'Z'; };
 const FLAGS = {
   eg: '<rect width="30" height="20" fill="#000"/><rect width="30" height="13.34" fill="#fff"/><rect width="30" height="6.67" fill="#ce1126"/><path d="M15 7.6l1.6 1.3-.4 2.3H13.8l-.4-2.3z" fill="#c09300"/>',
-  sa: '<rect width="30" height="20" fill="#006c35"/><path d="M8 7.2h14M9 9h12M10.5 10.8h9" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><path d="M8.5 14h12.5l-1.2 1" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round"/>',
   us: '<rect width="30" height="20" fill="#fff"/>' + [0, 2, 4, 6, 8, 10, 12].map(i => `<rect y="${(i * 20 / 13).toFixed(2)}" width="30" height="${(20 / 13).toFixed(2)}" fill="#b22234"/>`).join('') + '<rect width="12" height="10.77" fill="#3c3b6e"/>' + [0, 1, 2, 3].map(r => [0, 1, 2, 3, 4].map(c => `<circle cx="${1.4 + c * 2.3 + (r % 2) * 1.15}" cy="${1.5 + r * 2.5}" r=".55" fill="#fff"/>`).join('')).join(''),
   ca: '<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4.2l1 2 1.6-.6-.6 3 1.9-1.3.5 1.2 1.9-.3-.6 1.9.8.4-3.1 2.4.4 1.2-3.3-.4V16h-1v-2.3l-3.3.4.4-1.2-3.1-2.4.8-.4-.6-1.9 1.9.3.5-1.2 1.9 1.3-.6-3 1.6.6z" fill="#d52b1e"/>',
   uk: '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/>',
   eu: '<rect width="30" height="20" fill="#039"/>' + Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<path d="${st(15 + 6 * Math.cos(a), 10 + 6 * Math.sin(a), 1)}" fill="#fc0"/>`; }).join(''),
 };
-const flag = k => `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[k]}</svg>`;
+const flag = k => k === 'sa' ? '<img class="flag" src="assets/flags/sa.png" alt="">' : `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[k]}</svg>`;
 const MARKETS = [['eg', 'Egypt', 'مصر'], ['sa', 'Saudi Arabia', 'السعودية'], ['us', 'USA', 'أمريكا'], ['ca', 'Canada', 'كندا'], ['uk', 'UK', 'بريطانيا'], ['eu', 'Europe', 'أوروبا']];
 const marketsBlock = () => `<div class="mkts"><h3>${ar() ? 'الأسواق' : 'MARKETS'}</h3><ul>${MARKETS.map(([k, en, a]) => `<li>${flag(k)}<span>${ar() ? a : en}</span></li>`).join('')}</ul>
   <p class="hand">${ar() ? 'عيادات تركية ← مرضى من أمريكا وأوروبا' : 'Turkish clinics → patients in the USA & Europe'}</p></div>`;
@@ -167,7 +166,8 @@ const coLogo = c => c.logo ? `<span class="co-logo"><img src="${c.logo}" alt="${
 function home() {
   const roles = [['✸', 'Creative Strategist', 'مخطط استراتيجي إبداعي'], ['◎', 'Lead Generation', 'توليد العملاء'], ['↗', 'Performance Marketing', 'تسويق الأداء'],
     ['✎', 'Content & Storytelling', 'المحتوى والحكي'], ['✦', 'Actor', 'ممثل']];
-  const skills = [['Meta', '#1877f2'], ['Snap', '#f7c600'], ['TikTok', '#111'], ['GA4', '#e37400'], ['CRM', '#3a044f'], ['Canva', '#7d2ae8'], ['AI', '#f29423'], ['Shopify', '#5e8e3e']];
+  // shortcut: TikTok and Canva have no logo file yet — they show their name; add assets/tools/tiktok.png / canva.png and set the path here.
+  const skills = [['Meta', 'meta'], ['Snapchat', 'snapchat'], ['TikTok'], ['GA4', 'ga4'], ['Shopify', 'shopify'], ['Salla', 'salla'], ['Zid', 'zid'], ['WordPress', 'wordpress'], ['ChatGPT', 'chatgpt'], ['Claude', 'claude'], ['CRM', 'crm'], ['Canva']];
   const tickets = [[`$${compact(totals.salesUSD)}`, ar() ? 'مبيعات (متاجر + ليدز)' : 'sales generated (stores + leads)'], [`${nf(Math.floor(totals.orders / 100) * 100)}+`, ar() ? 'طلب' : 'orders'],
     [`${nf(Math.floor(totals.leads / 100) * 100)}+`, ar() ? 'ليد' : 'leads'], [`$${compact(totals.adSpendUSD)}`, ar() ? 'إجمالي الصرف الإعلاني' : 'total ad spend managed']];
   const mq = (ar() ? ['مخطط استراتيجي', 'مسوق أداء', 'توليد عملاء', 'مسوق رقمي', 'صانع محتوى', 'ممثل'] : ['Creative strategist', 'Performance marketer', 'Lead generation', 'Digital marketer', 'Content creator', 'Actor'])
@@ -187,7 +187,7 @@ function home() {
         <p class="hi-p" data-ty="2">${esc(HELLO()[2])}</p><button class="hi-snd" id="hiSnd" type="button" hidden>🔊 ${ar() ? 'اسمعني' : 'Hear me'}</button>
         <div class="hero-cta" style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="#work">${t('explore')} →</a><a class="btn o" href="#contact">${t('talk')}</a><a class="btn cv" href="${contact.cv}" download="Anas_Abdelazeem_CV.pdf">⤓ ${ar() ? 'نزل السي في' : 'Download CV'}</a></div>
         ${marketsBlock()}</div>
-      <div class="side rv"><div><h3>${ar() ? 'الأدوات' : 'SKILLS'}</h3><div class="skills">${skills.map(([n, c]) => `<span class="skill" style="background:${c}">${n}</span>`).join('')}</div></div>
+      <div class="side rv"><div><h3>${ar() ? 'الأدوات' : 'SKILLS'}</h3><div class="skills tools">${skills.map(([n, f]) => `<span class="tool">${f ? `<img src="assets/tools/${f}.png" alt="" loading="lazy">` : `<em>${n}</em>`}<b>${n}</b></span>`).join('')}</div></div>
         <div><h3>${ar() ? 'الخبرات' : 'EXPERIENCE'}</h3><ul class="xp">${topCos.map(c => `<li><b>${c.name}${c.children ? ` <small>(${c.children.map(k => coBy(k).name).join(' · ')})</small>` : ''}</b><span>${L(c.period)}</span></li>`).join('')}</ul></div></div>
     </div>
   </div>
