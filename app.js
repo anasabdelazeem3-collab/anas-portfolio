@@ -166,8 +166,7 @@ const coLogo = c => c.logo ? `<span class="co-logo"><img src="${c.logo}" alt="${
 function home() {
   const roles = [['✸', 'Creative Strategist', 'مخطط استراتيجي إبداعي'], ['◎', 'Lead Generation', 'توليد العملاء'], ['↗', 'Performance Marketing', 'تسويق الأداء'],
     ['✎', 'Content & Storytelling', 'المحتوى والحكي'], ['✦', 'Actor', 'ممثل']];
-  // shortcut: TikTok and Canva have no logo file yet — they show their name; add assets/tools/tiktok.png / canva.png and set the path here.
-  const skills = [['Meta', 'meta'], ['Snapchat', 'snapchat'], ['TikTok'], ['GA4', 'ga4'], ['Shopify', 'shopify'], ['Salla', 'salla'], ['Zid', 'zid'], ['WordPress', 'wordpress'], ['ChatGPT', 'chatgpt'], ['Claude', 'claude'], ['CRM', 'crm'], ['Canva']];
+  const skills = [['Meta', 'meta'], ['Snapchat', 'snapchat'], ['TikTok', 'tiktok'], ['GA4', 'ga4'], ['Shopify', 'shopify'], ['Salla', 'salla'], ['Zid', 'zid'], ['WordPress', 'wordpress'], ['ChatGPT', 'chatgpt'], ['Claude', 'claude'], ['CRM', 'crm'], ['Canva', 'canva']];
   const tickets = [[`$${compact(totals.salesUSD)}`, ar() ? 'مبيعات (متاجر + ليدز)' : 'sales generated (stores + leads)'], [`${nf(Math.floor(totals.orders / 100) * 100)}+`, ar() ? 'طلب' : 'orders'],
     [`${nf(Math.floor(totals.leads / 100) * 100)}+`, ar() ? 'ليد' : 'leads'], [`$${compact(totals.adSpendUSD)}`, ar() ? 'إجمالي الصرف الإعلاني' : 'total ad spend managed']];
   const mq = (ar() ? ['مخطط استراتيجي', 'مسوق أداء', 'توليد عملاء', 'مسوق رقمي', 'صانع محتوى', 'ممثل'] : ['Creative strategist', 'Performance marketer', 'Lead generation', 'Digital marketer', 'Content creator', 'Actor'])
