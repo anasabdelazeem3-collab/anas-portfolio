@@ -110,6 +110,7 @@ section{padding:90px 0;position:relative;scroll-margin-top:70px}
 .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--paper);border:2.5px solid var(--ink);transform:translateY(-50%)}
 .ticket::before{left:-11px;clip-path:inset(0 0 0 50%)}.ticket::after{right:-11px;clip-path:inset(0 50% 0 0)}
 .ticket b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(26px,3vw,40px);color:var(--purple);direction:ltr;text-align:start}
+[dir=rtl] .ticket b,[dir=rtl] .metric b{direction:rtl}
 .ticket span{font-size:14.5px;color:var(--muted);font-weight:600}
 
 /* section titles */
@@ -459,6 +460,7 @@ html,body{overflow-x:clip}
 .book b{font-family:var(--display);font-weight:900;font-size:clamp(20px,3vw,34px);line-height:1.1}
 .book small{opacity:.75;font-weight:700}.book em{margin-inline-start:auto;font-style:normal;font-size:32px;font-weight:900}
 [dir=rtl] .book em{transform:scaleX(-1)}
+[dir=rtl] .arw{display:inline-block;transform:scaleX(-1)}
 .book .spin{font-size:30px}
 .btn.pri{background:var(--orange);border-color:var(--ink);color:var(--ink);font-size:18px;padding:17px 28px}
 .btn.cv{background:none;border-color:transparent;color:var(--purple);padding-inline:8px;text-decoration:underline;text-underline-offset:4px}

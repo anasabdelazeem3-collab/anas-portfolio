@@ -46,6 +46,7 @@ const t = k => (T[k] || [k, k])[ar() ? 1 : 0];
 
 /* ---------- formatting ---------- */
 const nf = (n, d = 0) => new Intl.NumberFormat(ar() ? 'ar-EG' : 'en-US', { maximumFractionDigits: d }).format(n);
+const usd = s => ar() ? `${s} $` : `$${s}`; // Arabic reads the amount first, then the currency
 const compact = n => new Intl.NumberFormat(ar() ? 'ar-EG' : 'en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(n);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ML = {
@@ -59,7 +60,7 @@ const ML = {
 function fmtMetric(k, v) {
   if (typeof v !== 'number') return null;
   if (k.endsWith('SAR')) return `${compact(v)} ${ar() ? 'ر.س' : 'SAR'}`;
-  if (k.endsWith('USD')) return '$' + (v < 100 ? nf(v, 2) : compact(v));
+  if (k.endsWith('USD')) return usd(v < 100 ? nf(v, 2) : compact(v));
   if (k === 'roas') return nf(v, 2) + '×';
   if (['ctr', 'hookRate', 'growth'].includes(k)) return nf(v * 100, 2) + '%';
   return nf(v);
@@ -167,8 +168,8 @@ function home() {
   const roles = [['✸', 'Creative Strategist', 'مخطط استراتيجي إبداعي'], ['◎', 'Lead Generation', 'توليد العملاء'], ['↗', 'Performance Marketing', 'تسويق الأداء'],
     ['✎', 'Content & Storytelling', 'المحتوى والحكي'], ['✦', 'Actor', 'ممثل']];
   const skills = [['Meta', 'meta'], ['Snapchat', 'snapchat'], ['TikTok', 'tiktok'], ['GA4', 'ga4'], ['Shopify', 'shopify'], ['Salla', 'salla'], ['Zid', 'zid'], ['WordPress', 'wordpress'], ['ChatGPT', 'chatgpt'], ['Claude', 'claude'], ['CRM', 'crm'], ['Canva', 'canva']];
-  const tickets = [[`$${compact(totals.salesUSD)}`, ar() ? 'مبيعات (متاجر + ليدز)' : 'sales generated (stores + leads)'], [`${nf(Math.floor(totals.orders / 100) * 100)}+`, ar() ? 'طلب' : 'orders'],
-    [`${nf(Math.floor(totals.leads / 100) * 100)}+`, ar() ? 'ليد' : 'leads'], [`$${compact(totals.adSpendUSD)}`, ar() ? 'إجمالي الصرف الإعلاني' : 'total ad spend managed']];
+  const tickets = [[usd(compact(totals.salesUSD)), ar() ? 'مبيعات (متاجر + ليدز)' : 'sales generated (stores + leads)'], [`${nf(Math.floor(totals.orders / 100) * 100)}+`, ar() ? 'طلب' : 'orders'],
+    [`${nf(Math.floor(totals.leads / 100) * 100)}+`, ar() ? 'ليد' : 'leads'], [usd(compact(totals.adSpendUSD)), ar() ? 'إجمالي الصرف الإعلاني' : 'total ad spend managed']];
   const mq = (ar() ? ['مخطط استراتيجي', 'مسوق أداء', 'توليد عملاء', 'مسوق رقمي', 'صانع محتوى', 'ممثل'] : ['Creative strategist', 'Performance marketer', 'Lead generation', 'Digital marketer', 'Content creator', 'Actor'])
     .map(w => `<span>${w}</span><em>✸</em>`).join('');
   const cf = featuredIds.concat(['seet-crm-pipeline', 'maysara', 'sheis', 'roof-pyramisa', 'alahly-matrix-lead-magnet']).filter((v, i, a) => a.indexOf(v) === i).map(byId).filter(Boolean);
@@ -184,7 +185,7 @@ function home() {
       <div class="rv hi"><h2 class="disp hi-t" data-ty="0">${esc(HELLO()[0])}</h2>
         <p class="lead hi-l" data-ty="1">${esc(HELLO()[1])}</p>
         <p class="hi-p" data-ty="2">${esc(HELLO()[2])}</p><button class="hi-snd" id="hiSnd" type="button" hidden>🔊 ${ar() ? 'اسمعني' : 'Hear me'}</button>
-        <div class="hero-cta" style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn pri" href="#contact">${t('talk')} →</a><a class="btn o" href="#work">${t('explore')}</a><a class="btn cv" href="${contact.cv}" download="Anas_Abdelazeem_CV.pdf">⤓ ${ar() ? 'نزل السي في' : 'Download CV'}</a></div>
+        <div class="hero-cta" style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn pri" href="#contact">${t('talk')} <span class="arw">→</span></a><a class="btn o" href="#work">${t('explore')}</a><a class="btn cv" href="${contact.cv}" download="Anas_Abdelazeem_CV.pdf">⤓ ${ar() ? 'نزل السي في' : 'Download CV'}</a></div>
         ${marketsBlock()}</div>
       <div class="side rv"><div><h3>${ar() ? 'الأدوات' : 'SKILLS'}</h3><div class="skills tools">${skills.map(([n, f]) => `<span class="tool">${f ? `<img src="assets/tools/${f}.png" alt="" loading="lazy">` : `<em>${n}</em>`}<b>${n}</b></span>`).join('')}</div></div>
         <div><h3>${ar() ? 'الخبرات' : 'EXPERIENCE'}</h3><ul class="xp">${topCos.map(c => `<li><b>${c.name}${c.children ? ` <small>(${c.children.map(k => coBy(k).name).join(' · ')})</small>` : ''}</b><span>${L(c.period)}</span></li>`).join('')}</ul></div></div>
@@ -205,7 +206,7 @@ function home() {
     <div class="cf" id="cf">${cf.map((c, i) => `<a class="cf-card${proofOf(c) ? ' has-p' : ''}" data-i="${i}" href="#case-${c.id}">${mediaOf(c, i)}${c.kpis?.roas ? `<span class="badge">${nf(c.kpis.roas, 1)}×</span>` : ''}
       <div class="ov"><small>${esc(L(c.sub))}</small><h3>${esc(L(c.title))}</h3>${kpiStrip(c).replace('class="kpis"', 'class="k"')}</div></a>`).join('')}</div>
     <div class="cf-nav"><button data-cf="-1" aria-label="prev">←</button><button data-cf="1" aria-label="next">→</button></div><div class="cf-dots" id="cfd">${cf.map(() => '<i></i>').join('')}</div>
-    <p style="text-align:center;margin-top:30px"><a class="btn" style="background:#fff;color:var(--ink);border-color:#fff" href="#work">${t('allWork')} →</a></p></div></section>
+    <p style="text-align:center;margin-top:30px"><a class="btn" style="background:#fff;color:var(--ink);border-color:#fff" href="#work">${t('allWork')} <span class="arw">→</span></a></p></div></section>
 
   <section><div class="wrap">${secHead('03 · ' + t('exp'), t('expT'), ar() ? 'خمس محطات' : 'five chapters')}
     <div class="pols">${topCos.map((c, i) => `<a class="pol rv ${c.children ? 'stack' : ''}" style="--r:${tilt(i + 1)}" href="#co-${c.slug}"><span class="tape"></span><img loading="lazy" src="${c.photo}" alt="">${c.children ? `<div class="subs">${c.children.map(k => `<span>${coBy(k).name}</span>`).join('')}</div>` : ''}<div class="cap"><b>${coLogo(c)}${c.name}</b><span class="hand">${L(c.chapter)}</span></div></a>`).join('')}</div></div></section>
@@ -246,7 +247,7 @@ function caseView(c) {
   const chips = (c.chips || []).filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('');
   const vids = vidBlock(c.videos);
   return `<div class="view"><div class="wrap ph-head">
-    <a class="back" href="#work">← ${t('back')}</a><p class="kick">${esc(L(c.sub))}</p><h1>${esc(L(c.title))}</h1>
+    <a class="back" href="#work"><span class="arw">←</span> ${t('back')}</a><p class="kick">${esc(L(c.sub))}</p><h1>${esc(L(c.title))}</h1>
     ${c.angle ? `<p>${esc(L(c.angle))}</p>` : ''}<div class="chips">${chips}${c.role ? `<span class="chip" style="background:var(--orange)">${t('role')}: ${esc(L(c.role))}</span>` : ''}</div></div>
   <div class="wrap">
     ${blk(t('videos'), vids)}
@@ -276,7 +277,7 @@ function artView(p) {
   const bg = p.bg || p.gallery?.[0]?.src || p.videos?.[0]?.poster || p.cover || p.poster;
   return `<div class="view"><section class="tv tv-hero" style="padding:0"><div class="tv-stage">
     ${bg ? `<div class="tv-bg on" style="opacity:1;background-image:url('${bg}')"></div>` : ''}
-    <div class="tv-info"><div class="anim"><a class="back" style="border-color:#fff;color:#fff" href="#art">← ${t('back')}</a><p class="kick c-o">${t('art')}</p><h3>${esc(L(p.title))}</h3>
+    <div class="tv-info"><div class="anim"><a class="back" style="border-color:#fff;color:#fff" href="#art"><span class="arw">←</span> ${t('back')}</a><p class="kick c-o">${t('art')}</p><h3>${esc(L(p.title))}</h3>
       <p>${esc(L(p.description))}</p><div class="chips">${chips}</div>${yt}</div></div></div></section>
   <div class="wrap">
     ${blk(t('videos'), vidBlock(p.videos))}
@@ -290,7 +291,7 @@ function companyView(c) {
   const par = c.parent && coBy(c.parent);
   const kids = (c.children || []).map(coBy).filter(Boolean);
   return `<div class="view"><div class="wrap ph-head co-head">
-    <div><a class="back" href="${par ? '#co-' + par.slug : '#'}">← ${par ? par.name : t('back')}</a><p class="kick">${L(c.chapter)}</p><h1>${c.name}</h1><p>${esc(L(c.role))}</p>
+    <div><a class="back" href="${par ? '#co-' + par.slug : '#'}"><span class="arw">←</span> ${par ? par.name : t('back')}</a><p class="kick">${L(c.chapter)}</p><h1>${c.name}</h1><p>${esc(L(c.role))}</p>
       <div class="chips">${par ? `<a class="chip" style="background:var(--lav)" href="#co-${par.slug}">${ar() ? 'تابعة لـ' : 'Part of'} ${par.name}</a>` : ''}<span class="chip">${L(c.period)}</span><span class="chip">${L(c.place)}</span></div></div>
     <a class="pol" style="--r:2deg"><span class="tape"></span><img src="${c.photo}" alt=""><div class="cap"><b>${coLogo(c)}${c.name}</b><span class="hand">${L(c.chapter)}</span></div></a></div>
   <div class="wrap">
@@ -444,7 +445,7 @@ function recommendView() {
     <label>${A ? 'كلمتك عن الشغل' : 'Your recommendation'} *<textarea name="message" required minlength="15" maxlength="1200" rows="6"></textarea></label>
     <label>${A ? 'لينك حسابك (اختياري)' : 'Link to your profile (optional)'}<input name="link" type="url" maxlength="300" placeholder="https://"></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn" type="submit">${A ? 'ابعت التوصية' : 'Send recommendation'} →</button>
+    <button class="btn" type="submit">${A ? 'ابعت التوصية' : 'Send recommendation'} <span class="arw">→</span></button>
     <p class="recmsg" id="recmsg" role="status"></p>
   </form></div></section></div>`;
 }
