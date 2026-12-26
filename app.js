@@ -176,7 +176,7 @@ function home() {
   return `<div class="view">
   <section class="hero"><div class="wrap">
     <div class="hero-top rv"><span>${ar() ? 'مسوق / ممثل' : 'MARKETER / ACTOR'}</span><span>2026</span></div>
-    <h1 class="disp wordmark rv">PORTF<img class="logo-o" src="assets/brand/logo.png" alt="Anas logo">LIO</h1>
+    <h1 class="disp wordmark rv">PORTF<img class="logo-o" src="assets/brand/logo.webp" alt="Anas logo" width="512" height="508">LIO</h1>
     <div class="sig hand rv"><svg viewBox="0 0 50 30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M46 4 C30 6 14 14 6 26 M6 26 L4 15 M6 26 L16 23"/></svg>Anas Abdelazeem</div>
     ${marks()}
     <div class="hello">
@@ -184,7 +184,7 @@ function home() {
       <div class="rv hi"><h2 class="disp hi-t" data-ty="0">${esc(HELLO()[0])}</h2>
         <p class="lead hi-l" data-ty="1">${esc(HELLO()[1])}</p>
         <p class="hi-p" data-ty="2">${esc(HELLO()[2])}</p><button class="hi-snd" id="hiSnd" type="button" hidden>🔊 ${ar() ? 'اسمعني' : 'Hear me'}</button>
-        <div class="hero-cta" style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="#work">${t('explore')} →</a><a class="btn o" href="#contact">${t('talk')}</a><a class="btn cv" href="${contact.cv}" download="Anas_Abdelazeem_CV.pdf">⤓ ${ar() ? 'نزل السي في' : 'Download CV'}</a></div>
+        <div class="hero-cta" style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn pri" href="#contact">${t('talk')} →</a><a class="btn o" href="#work">${t('explore')}</a><a class="btn cv" href="${contact.cv}" download="Anas_Abdelazeem_CV.pdf">⤓ ${ar() ? 'نزل السي في' : 'Download CV'}</a></div>
         ${marketsBlock()}</div>
       <div class="side rv"><div><h3>${ar() ? 'الأدوات' : 'SKILLS'}</h3><div class="skills tools">${skills.map(([n, f]) => `<span class="tool">${f ? `<img src="assets/tools/${f}.png" alt="" loading="lazy">` : `<em>${n}</em>`}<b>${n}</b></span>`).join('')}</div></div>
         <div><h3>${ar() ? 'الخبرات' : 'EXPERIENCE'}</h3><ul class="xp">${topCos.map(c => `<li><b>${c.name}${c.children ? ` <small>(${c.children.map(k => coBy(k).name).join(' · ')})</small>` : ''}</b><span>${L(c.period)}</span></li>`).join('')}</ul></div></div>
@@ -523,7 +523,7 @@ function route() {
   lbItems = []; render(home(), 'home');
 }
 function paintNav(key) {
-  const items = [['home', '', '⌂'], ['work', 'work', '✸'], ['art', 'art', '▶'], ['contactN', 'contact', '✉']];
+  const items = [['home', '', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>'], ['work', 'work', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>'], ['art', 'art', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>'], ['contactN', 'contact', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>']];
   const k = key === 'contact' ? 'contactN' : key;
   document.getElementById('nav').innerHTML = items.map(([n, h]) => `<a href="#${h}" class="${n === k ? 'on' : ''}">${t(n)}</a>`).join('');
   document.getElementById('tabbar').innerHTML = items.map(([n, h, i]) => `<a href="#${h}" class="${n === k ? 'on' : ''}"><i>${i}</i>${t(n)}</a>`).join('');
