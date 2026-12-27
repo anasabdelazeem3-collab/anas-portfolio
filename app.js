@@ -46,6 +46,7 @@ const t = k => (T[k] || [k, k])[ar() ? 1 : 0];
 
 /* ---------- formatting ---------- */
 const nf = (n, d = 0) => new Intl.NumberFormat(ar() ? 'ar-EG' : 'en-US', { maximumFractionDigits: d }).format(n);
+const usd = s => ar() ? `${s} $` : `$${s}`; // Arabic reads the amount first, then the currency
 const compact = n => new Intl.NumberFormat(ar() ? 'ar-EG' : 'en-US', { notation: 'compact', maximumFractionDigits: 2 }).format(n);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ML = {
@@ -59,7 +60,7 @@ const ML = {
 function fmtMetric(k, v) {
   if (typeof v !== 'number') return null;
   if (k.endsWith('SAR')) return `${compact(v)} ${ar() ? 'ر.س' : 'SAR'}`;
-  if (k.endsWith('USD')) return '$' + (v < 100 ? nf(v, 2) : compact(v));
+  if (k.endsWith('USD')) return usd(v < 100 ? nf(v, 2) : compact(v));
   if (k === 'roas') return nf(v, 2) + '×';
   if (['ctr', 'hookRate', 'growth'].includes(k)) return nf(v * 100, 2) + '%';
   return nf(v);
@@ -167,8 +168,8 @@ function home() {
   const roles = [['✸', 'Creative Strategist', 'مخطط استراتيجي إبداعي'], ['◎', 'Lead Generation', 'توليد العملاء'], ['↗', 'Performance Marketing', 'تسويق الأداء'],
     ['✎', 'Content & Storytelling', 'المحتوى والحكي'], ['✦', 'Actor', 'ممثل']];
   const skills = [['Meta', 'meta'], ['Snapchat', 'snapchat'], ['TikTok', 'tiktok'], ['GA4', 'ga4'], ['Shopify', 'shopify'], ['Salla', 'salla'], ['Zid', 'zid'], ['WordPress', 'wordpress'], ['ChatGPT', 'chatgpt'], ['Claude', 'claude'], ['CRM', 'crm'], ['Canva', 'canva']];
-  const tickets = [[`$${compact(totals.salesUSD)}`, ar() ? 'مبيعات (متاجر + ليدز)' : 'sales generated (stores + leads)'], [`${nf(Math.floor(totals.orders / 100) * 100)}+`, ar() ? 'طلب' : 'orders'],
-    [`${nf(Math.floor(totals.leads / 100) * 100)}+`, ar() ? 'ليد' : 'leads'], [`$${compact(totals.adSpendUSD)}`, ar() ? 'إجمالي الصرف الإعلاني' : 'total ad spend managed']];
+  const tickets = [[usd(compact(totals.salesUSD)), ar() ? 'مبيعات (متاجر + ليدز)' : 'sales generated (stores + leads)'], [`${nf(Math.floor(totals.orders / 100) * 100)}+`, ar() ? 'طلب' : 'orders'],
+    [`${nf(Math.floor(totals.leads / 100) * 100)}+`, ar() ? 'ليد' : 'leads'], [usd(compact(totals.adSpendUSD)), ar() ? 'إجمالي الصرف الإعلاني' : 'total ad spend managed']];
   const mq = (ar() ? ['مخطط استراتيجي', 'مسوق أداء', 'توليد عملاء', 'مسوق رقمي', 'صانع محتوى', 'ممثل'] : ['Creative strategist', 'Performance marketer', 'Lead generation', 'Digital marketer', 'Content creator', 'Actor'])
     .map(w => `<span>${w}</span><em>✸</em>`).join('');
   const cf = featuredIds.concat(['seet-crm-pipeline', 'maysara', 'sheis', 'roof-pyramisa', 'alahly-matrix-lead-magnet']).filter((v, i, a) => a.indexOf(v) === i).map(byId).filter(Boolean);
@@ -176,7 +177,7 @@ function home() {
   return `<div class="view">
   <section class="hero"><div class="wrap">
     <div class="hero-top rv"><span>${ar() ? 'مسوق / ممثل' : 'MARKETER / ACTOR'}</span><span>2026</span></div>
-    <h1 class="disp wordmark rv">PORTF<img class="logo-o" src="assets/brand/logo.png" alt="Anas logo">LIO</h1>
+    <h1 class="disp wordmark rv">PORTF<img class="logo-o" src="assets/brand/logo.webp" alt="Anas logo" width="512" height="508">LIO</h1>
     <div class="sig hand rv"><svg viewBox="0 0 50 30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M46 4 C30 6 14 14 6 26 M6 26 L4 15 M6 26 L16 23"/></svg>Anas Abdelazeem</div>
     ${marks()}
     <div class="hello">
@@ -184,7 +185,7 @@ function home() {
       <div class="rv hi"><h2 class="disp hi-t" data-ty="0">${esc(HELLO()[0])}</h2>
         <p class="lead hi-l" data-ty="1">${esc(HELLO()[1])}</p>
         <p class="hi-p" data-ty="2">${esc(HELLO()[2])}</p><button class="hi-snd" id="hiSnd" type="button" hidden>🔊 ${ar() ? 'اسمعني' : 'Hear me'}</button>
-        <div class="hero-cta" style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="#work">${t('explore')} →</a><a class="btn o" href="#contact">${t('talk')}</a><a class="btn cv" href="${contact.cv}" download="Anas_Abdelazeem_CV.pdf">⤓ ${ar() ? 'نزل السي في' : 'Download CV'}</a></div>
+        <div class="hero-cta" style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap"><a class="btn pri" href="#contact">${t('talk')} <span class="arw">→</span></a><a class="btn o" href="#work">${t('explore')}</a><a class="btn cv" href="${contact.cv}" download="Anas_Abdelazeem_CV.pdf">⤓ ${ar() ? 'نزل السي في' : 'Download CV'}</a></div>
         ${marketsBlock()}</div>
       <div class="side rv"><div><h3>${ar() ? 'الأدوات' : 'SKILLS'}</h3><div class="skills tools">${skills.map(([n, f]) => `<span class="tool">${f ? `<img src="assets/tools/${f}.png" alt="" loading="lazy">` : `<em>${n}</em>`}<b>${n}</b></span>`).join('')}</div></div>
         <div><h3>${ar() ? 'الخبرات' : 'EXPERIENCE'}</h3><ul class="xp">${topCos.map(c => `<li><b>${c.name}${c.children ? ` <small>(${c.children.map(k => coBy(k).name).join(' · ')})</small>` : ''}</b><span>${L(c.period)}</span></li>`).join('')}</ul></div></div>
@@ -205,7 +206,7 @@ function home() {
     <div class="cf" id="cf">${cf.map((c, i) => `<a class="cf-card${proofOf(c) ? ' has-p' : ''}" data-i="${i}" href="#case-${c.id}">${mediaOf(c, i)}${c.kpis?.roas ? `<span class="badge">${nf(c.kpis.roas, 1)}×</span>` : ''}
       <div class="ov"><small>${esc(L(c.sub))}</small><h3>${esc(L(c.title))}</h3>${kpiStrip(c).replace('class="kpis"', 'class="k"')}</div></a>`).join('')}</div>
     <div class="cf-nav"><button data-cf="-1" aria-label="prev">←</button><button data-cf="1" aria-label="next">→</button></div><div class="cf-dots" id="cfd">${cf.map(() => '<i></i>').join('')}</div>
-    <p style="text-align:center;margin-top:30px"><a class="btn" style="background:#fff;color:var(--ink);border-color:#fff" href="#work">${t('allWork')} →</a></p></div></section>
+    <p style="text-align:center;margin-top:30px"><a class="btn" style="background:#fff;color:var(--ink);border-color:#fff" href="#work">${t('allWork')} <span class="arw">→</span></a></p></div></section>
 
   <section><div class="wrap">${secHead('03 · ' + t('exp'), t('expT'), ar() ? 'خمس محطات' : 'five chapters')}
     <div class="pols">${topCos.map((c, i) => `<a class="pol rv ${c.children ? 'stack' : ''}" style="--r:${tilt(i + 1)}" href="#co-${c.slug}"><span class="tape"></span><img loading="lazy" src="${c.photo}" alt="">${c.children ? `<div class="subs">${c.children.map(k => `<span>${coBy(k).name}</span>`).join('')}</div>` : ''}<div class="cap"><b>${coLogo(c)}${c.name}</b><span class="hand">${L(c.chapter)}</span></div></a>`).join('')}</div></div></section>
@@ -246,7 +247,7 @@ function caseView(c) {
   const chips = (c.chips || []).filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('');
   const vids = vidBlock(c.videos);
   return `<div class="view"><div class="wrap ph-head">
-    <a class="back" href="#work">← ${t('back')}</a><p class="kick">${esc(L(c.sub))}</p><h1>${esc(L(c.title))}</h1>
+    <a class="back" href="#work"><span class="arw">←</span> ${t('back')}</a><p class="kick">${esc(L(c.sub))}</p><h1>${esc(L(c.title))}</h1>
     ${c.angle ? `<p>${esc(L(c.angle))}</p>` : ''}<div class="chips">${chips}${c.role ? `<span class="chip" style="background:var(--orange)">${t('role')}: ${esc(L(c.role))}</span>` : ''}</div></div>
   <div class="wrap">
     ${blk(t('videos'), vids)}
@@ -276,7 +277,7 @@ function artView(p) {
   const bg = p.bg || p.gallery?.[0]?.src || p.videos?.[0]?.poster || p.cover || p.poster;
   return `<div class="view"><section class="tv tv-hero" style="padding:0"><div class="tv-stage">
     ${bg ? `<div class="tv-bg on" style="opacity:1;background-image:url('${bg}')"></div>` : ''}
-    <div class="tv-info"><div class="anim"><a class="back" style="border-color:#fff;color:#fff" href="#art">← ${t('back')}</a><p class="kick c-o">${t('art')}</p><h3>${esc(L(p.title))}</h3>
+    <div class="tv-info"><div class="anim"><a class="back" style="border-color:#fff;color:#fff" href="#art"><span class="arw">←</span> ${t('back')}</a><p class="kick c-o">${t('art')}</p><h3>${esc(L(p.title))}</h3>
       <p>${esc(L(p.description))}</p><div class="chips">${chips}</div>${yt}</div></div></div></section>
   <div class="wrap">
     ${blk(t('videos'), vidBlock(p.videos))}
@@ -290,7 +291,7 @@ function companyView(c) {
   const par = c.parent && coBy(c.parent);
   const kids = (c.children || []).map(coBy).filter(Boolean);
   return `<div class="view"><div class="wrap ph-head co-head">
-    <div><a class="back" href="${par ? '#co-' + par.slug : '#'}">← ${par ? par.name : t('back')}</a><p class="kick">${L(c.chapter)}</p><h1>${c.name}</h1><p>${esc(L(c.role))}</p>
+    <div><a class="back" href="${par ? '#co-' + par.slug : '#'}"><span class="arw">←</span> ${par ? par.name : t('back')}</a><p class="kick">${L(c.chapter)}</p><h1>${c.name}</h1><p>${esc(L(c.role))}</p>
       <div class="chips">${par ? `<a class="chip" style="background:var(--lav)" href="#co-${par.slug}">${ar() ? 'تابعة لـ' : 'Part of'} ${par.name}</a>` : ''}<span class="chip">${L(c.period)}</span><span class="chip">${L(c.place)}</span></div></div>
     <a class="pol" style="--r:2deg"><span class="tape"></span><img src="${c.photo}" alt=""><div class="cap"><b>${coLogo(c)}${c.name}</b><span class="hand">${L(c.chapter)}</span></div></a></div>
   <div class="wrap">
@@ -419,18 +420,89 @@ async function hiInit() {
 }
 
 /* ---------- testimonials (people write them at #recommend; they appear on the home page automatically) ---------- */
-let tstCache = null;
+// The last good list is kept in localStorage, so a slow or failed API call never hides the section.
+const TST_KEY = 'tst:v1';
+let tstCache = null, tstFresh = false, tstPending = null, tstStop = null;
+try { tstCache = JSON.parse(localStorage.getItem(TST_KEY) || 'null'); } catch {}
+async function fetchTst() {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch('/api/testimonials', { headers: { accept: 'application/json' } });
+      if (r.ok) { const items = (await r.json()).items; if (Array.isArray(items)) return items; }
+    } catch {}
+    if (i < 2) await new Promise(res => setTimeout(res, 800 * 2 ** i));
+  }
+  return null;
+}
 async function loadTestimonials() {
-  const el = document.getElementById('tst'); if (!el) return;
-  try {
-    if (!tstCache) { const r = await fetch('/api/testimonials', { headers: { accept: 'application/json' } }); tstCache = r.ok ? (await r.json()).items || [] : []; }
-  } catch { tstCache = []; }
-  if (!tstCache.length || !document.body.contains(el)) return;
+  renderTst();
+  if (tstFresh) return;
+  const items = await (tstPending ||= fetchTst().finally(() => { tstPending = null; }));
+  if (!items) return; // keep showing the last good list
+  tstFresh = true;
+  const changed = JSON.stringify(items) !== JSON.stringify(tstCache);
+  tstCache = items;
+  try { localStorage.setItem(TST_KEY, JSON.stringify(items)); } catch {}
+  if (changed) renderTst();
+}
+function renderTst() {
+  const el = document.getElementById('tst'); if (!el || !tstCache?.length) return;
+  const set = []; while (set.length < 6) set.push(...tstCache); // enough cards to fill wide screens
+  const card = (x, i, hide) => `<figure class="tst" style="--r:${tilt(i)};--d:${(i % 4) * .7}s"${hide ? ' aria-hidden="true"' : ''} dir="${x.lang === 'ar' ? 'rtl' : 'ltr'}"><span class="q">“</span><blockquote>${esc(x.message)}</blockquote>
+      <figcaption><b>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow"${hide ? ' tabindex="-1"' : ''}>${esc(x.name)} ↗</a>` : esc(x.name)}</b>${x.role ? `<span>${esc(x.role)}</span>` : ''}${x.relation ? `<small>${esc(x.relation)}</small>` : ''}</figcaption></figure>`;
   el.innerHTML = `<div class="wrap">${secHead('05 · ' + (ar() ? 'قالوا عن الشغل' : 'Kind words'), ar() ? 'من ناس اشتغلت معاهم' : 'From people I’ve worked with', '').replace('sec-h rv', 'sec-h rv in')}
-    <div class="tsts" style="--n:${tstCache.length}"><div class="tst-track">${[0, 1].map(k => tstCache.map((x, i) => `<figure class="tst" style="--r:${tilt(i)};--d:${(i % 4) * .7}s"${k ? ' aria-hidden="true"' : ''} dir="${x.lang === 'ar' ? 'rtl' : 'ltr'}"><span class="q">“</span><blockquote>${esc(x.message)}</blockquote>
-      <figcaption><b>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${esc(x.name)} ↗</a>` : esc(x.name)}</b>${x.role ? `<span>${esc(x.role)}</span>` : ''}${x.relation ? `<small>${esc(x.relation)}</small>` : ''}</figcaption></figure>`).join('')).join('')}</div></div></div>`;
+    <div class="tsts"><div class="tst-track">${[0, 1].map(k => set.map((x, i) => card(x, i, k || i >= tstCache.length)).join('')).join('')}</div></div>
+    <div class="tst-nav"><button type="button" data-d="1" aria-label="${ar() ? 'الرأي اللي قبله' : 'Previous'}">←</button><button type="button" data-d="-1" aria-label="${ar() ? 'الرأي اللي بعده' : 'Next'}">→</button></div></div>`;
   el.hidden = false;
-  el.querySelector('.tsts').addEventListener('click', e => e.target.closest('.tst')?.classList.toggle('open'));
+  tstMarquee(el);
+}
+// Endless row: drifts on its own, stops while hovered, focused, dragged or a card is open; arrows and swipe move it by hand.
+function tstMarquee(el) {
+  tstStop?.();
+  const box = el.querySelector('.tsts'), track = box.querySelector('.tst-track');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, SPEED = 38; // px per second
+  let x = 0, setW = 0, hover = false, drag = null, tween = null, idleUntil = 0, last = performance.now(), raf = 0;
+  const measure = () => { setW = track.scrollWidth / 2; };
+  const wrap = () => { // keep x in (-setW, 0]; shift a running tween/drag by the same amount
+    if (!setW) return; let d = 0;
+    while (x > 0) { x -= setW; d -= setW; } while (x <= -setW) { x += setW; d += setW; }
+    if (d && tween) { tween.from += d; tween.to += d; } if (d && drag) drag.start += d;
+  };
+  const rest = ms => { idleUntil = performance.now() + ms; };
+  const stepW = () => (track.querySelector('.tst')?.offsetWidth || 320) + 22;
+  const frame = t => {
+    if (!document.body.contains(box)) return tstStop?.();
+    const dt = Math.min(64, t - last); last = t;
+    if (tween) { const k = Math.min(1, (t - tween.t0) / 450); x = tween.from + (tween.to - tween.from) * (1 - (1 - k) ** 3); if (k === 1) tween = null; }
+    else if (!reduce && !hover && !drag && t > idleUntil && !box.querySelector('.tst.open')) x -= SPEED * dt / 1000;
+    wrap(); track.style.transform = `translate3d(${x}px,0,0)`;
+    raf = requestAnimationFrame(frame);
+  };
+  const ro = new ResizeObserver(measure); ro.observe(track); measure();
+  box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; box.querySelectorAll('.tst.open').forEach(c => c.classList.remove('open')); } });
+  box.addEventListener('focusin', () => { hover = true; });
+  box.addEventListener('focusout', () => { hover = false; });
+  box.addEventListener('pointerdown', e => { if (e.button === 0) { tween = null; drag = { x0: e.clientX, start: x, moved: false, id: e.pointerId }; } });
+  box.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0;
+    if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; box.setPointerCapture(e.pointerId); box.classList.add('dragging'); }
+    if (drag.moved) x = drag.start + dx;
+  });
+  const end = () => {
+    if (!drag) return;
+    if (drag.moved) box.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+    drag = null; box.classList.remove('dragging'); rest(2500);
+  };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  box.addEventListener('click', e => { const c = e.target.closest('.tst'); if (c && !e.target.closest('a')) { c.classList.toggle('open'); rest(4000); } });
+  el.querySelector('.tst-nav').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const from = tween ? tween.to : x; tween = { from: x, to: from + Number(b.dataset.d) * stepW(), t0: performance.now() }; rest(5000);
+  });
+  raf = requestAnimationFrame(frame);
+  tstStop = () => { cancelAnimationFrame(raf); ro.disconnect(); tstStop = null; };
 }
 function recommendView() {
   const A = ar();
@@ -444,7 +516,7 @@ function recommendView() {
     <label>${A ? 'كلمتك عن الشغل' : 'Your recommendation'} *<textarea name="message" required minlength="15" maxlength="1200" rows="6"></textarea></label>
     <label>${A ? 'لينك حسابك (اختياري)' : 'Link to your profile (optional)'}<input name="link" type="url" maxlength="300" placeholder="https://"></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn" type="submit">${A ? 'ابعت التوصية' : 'Send recommendation'} →</button>
+    <button class="btn" type="submit">${A ? 'ابعت التوصية' : 'Send recommendation'} <span class="arw">→</span></button>
     <p class="recmsg" id="recmsg" role="status"></p>
   </form></div></section></div>`;
 }
@@ -457,7 +529,7 @@ document.addEventListener('submit', async e => {
   try {
     const r = await fetch('/api/testimonials', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
     if (!r.ok) throw 0;
-    tstCache = null;
+    tstFresh = false;
     f.innerHTML = `<div class="recok"><b>${ar() ? 'وصلت، شكرًا جدًا!' : 'Received — thank you so much!'}</b><p>${ar() ? 'كلامك ظهر دلوقتي في الصفحة الرئيسية.' : 'Your words are now on the home page.'}</p><a class="btn o" href="#">${ar() ? 'شوفها' : 'See it'} →</a></div>`;
   } catch { btn.disabled = false; msg.textContent = ar() ? 'حصلت مشكلة، جرّب تاني.' : 'Something went wrong — please try again.'; }
 });
@@ -523,7 +595,7 @@ function route() {
   lbItems = []; render(home(), 'home');
 }
 function paintNav(key) {
-  const items = [['home', '', '⌂'], ['work', 'work', '✸'], ['art', 'art', '▶'], ['contactN', 'contact', '✉']];
+  const items = [['home', '', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>'], ['work', 'work', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>'], ['art', 'art', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>'], ['contactN', 'contact', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>']];
   const k = key === 'contact' ? 'contactN' : key;
   document.getElementById('nav').innerHTML = items.map(([n, h]) => `<a href="#${h}" class="${n === k ? 'on' : ''}">${t(n)}</a>`).join('');
   document.getElementById('tabbar').innerHTML = items.map(([n, h, i]) => `<a href="#${h}" class="${n === k ? 'on' : ''}"><i>${i}</i>${t(n)}</a>`).join('');
