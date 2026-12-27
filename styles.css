@@ -1,11 +1,16 @@
 /* ANAS ORIGINALS — editorial zine direction (paper, torn strips, stickers, marquee) in the personal brand colours */
+/* Arabic: KO Sans (Kotype, web-licensed by the site owner). It has no Latin glyphs, so English falls through to Unbounded / Space Grotesk. */
+@font-face{font-family:'KO Sans';src:url('/assets/fonts/KOSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'KO Sans';src:url('/assets/fonts/KOSans-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'KO Sans';src:url('/assets/fonts/KOSans-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'KO Sans';src:url('/assets/fonts/KOSans-Bold.woff2') format('woff2');font-weight:700 900;font-display:swap}
 :root{
   --ink:#151018; --muted:#463d50; --paper:#f6f3ec; --paper2:#ece7dd; --grid:rgba(21,16,24,.06);
   --purple:#4a0868; --violet:#6a2cff; --lav:#8b7bff; --orange:#ff8f1a; --white:#fff;
-  --display:'Unbounded','Cairo',sans-serif; --body:'Space Grotesk','Cairo',system-ui,sans-serif; --hand:'Caveat',cursive;
+  --display:'Unbounded','KO Sans',sans-serif; --body:'Space Grotesk','KO Sans',system-ui,sans-serif; --hand:'Caveat',cursive;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
-[dir=rtl]{--display:'Cairo','Unbounded',sans-serif;--body:'Cairo','Space Grotesk',sans-serif}
+[dir=rtl]{--display:'KO Sans','Unbounded',sans-serif;--body:'KO Sans','Space Grotesk',sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 body{font-family:var(--body);font-size:17px;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;

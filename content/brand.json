@@ -10,7 +10,7 @@
   },
   "fonts": {
     "display": "Unbounded 600/800/900 (EN headlines, numbers)",
-    "body": "Space Grotesk (EN) · Cairo (AR)",
+    "body": "Space Grotesk (EN) · KO Sans (AR, web-licensed, assets/fonts)",
     "hand": "Caveat 600/700 (signature, notes)"
   },
   "logo": {
