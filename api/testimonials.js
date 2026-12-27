@@ -14,7 +14,8 @@ export default async function handler(req, res) {
       const items = (await Promise.all(blobs.map(async b => {
         try { const r = await fetch(b.url); return r.ok ? await r.json() : null; } catch { return null; }
       }))).filter(x => x && x.approved !== false && !HIDDEN.has(String(x.name || '').trim())).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=120');
+      // CDN keeps a copy for a day and refreshes it in the background, so visitors rarely wait on a cold function.
+      res.setHeader('Vercel-CDN-Cache-Control', 'max-age=30, stale-while-revalidate=86400');
       return res.status(200).json({ items });
     }
     if (req.method === 'POST') {

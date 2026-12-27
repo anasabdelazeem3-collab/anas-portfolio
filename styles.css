@@ -635,16 +635,18 @@ html,body{overflow-x:clip}
 .co-logo img{height:26px;max-width:92px}
 
 /* testimonials: one row drifting slowly sideways; hover/tap pauses, tap a card to read it all */
-.tsts{display:block;overflow:hidden;margin:0 -20px;padding:30px 0 24px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.tst-track{display:flex;gap:22px;width:max-content;align-items:flex-start;animation:tstmarq calc(var(--n) * 9s) linear infinite;direction:ltr}
-.tsts:hover .tst-track,.tsts:active .tst-track{animation-play-state:paused}
+.tsts{display:block;overflow:hidden;margin:0 -20px;padding:30px 0 24px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tst-track{display:flex;gap:22px;width:max-content;align-items:flex-start;direction:ltr;will-change:transform}
+.tsts.dragging{cursor:grabbing}
+.tst-nav{display:flex;justify-content:center;gap:12px;margin-top:4px;direction:ltr}
+.tst-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:20px;line-height:1;transition:background .2s,color .2s}
+.tst-nav button:hover{background:var(--ink);color:#fff}
 .tst-track .tst{flex:0 0 320px;cursor:pointer;animation:tstbob 6s ease-in-out var(--d,0s) infinite}
 .tst-track .tst blockquote{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .tst-track .tst.open blockquote{-webkit-line-clamp:unset}
-@keyframes tstmarq{to{transform:translateX(-50%)}}
 @keyframes tstbob{0%,100%{transform:rotate(var(--r,0)) translateY(0)}50%{transform:rotate(calc(var(--r,0deg) * -1)) translateY(-8px)}}
 @media (max-width:720px){.tst-track .tst{flex-basis:78vw}.tsts{margin:0 -16px}}
-@media (prefers-reduced-motion:reduce){.tsts{overflow-x:auto}.tst-track,.tst-track .tst{animation:none}}
+@media (prefers-reduced-motion:reduce){.tst-track .tst{animation:none}}
 
 /* skills: tool logos as small app tiles */
 .skills.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}

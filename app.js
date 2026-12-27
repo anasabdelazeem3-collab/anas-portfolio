@@ -420,18 +420,89 @@ async function hiInit() {
 }
 
 /* ---------- testimonials (people write them at #recommend; they appear on the home page automatically) ---------- */
-let tstCache = null;
+// The last good list is kept in localStorage, so a slow or failed API call never hides the section.
+const TST_KEY = 'tst:v1';
+let tstCache = null, tstFresh = false, tstPending = null, tstStop = null;
+try { tstCache = JSON.parse(localStorage.getItem(TST_KEY) || 'null'); } catch {}
+async function fetchTst() {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch('/api/testimonials', { headers: { accept: 'application/json' } });
+      if (r.ok) { const items = (await r.json()).items; if (Array.isArray(items)) return items; }
+    } catch {}
+    if (i < 2) await new Promise(res => setTimeout(res, 800 * 2 ** i));
+  }
+  return null;
+}
 async function loadTestimonials() {
-  const el = document.getElementById('tst'); if (!el) return;
-  try {
-    if (!tstCache) { const r = await fetch('/api/testimonials', { headers: { accept: 'application/json' } }); tstCache = r.ok ? (await r.json()).items || [] : []; }
-  } catch { tstCache = []; }
-  if (!tstCache.length || !document.body.contains(el)) return;
+  renderTst();
+  if (tstFresh) return;
+  const items = await (tstPending ||= fetchTst().finally(() => { tstPending = null; }));
+  if (!items) return; // keep showing the last good list
+  tstFresh = true;
+  const changed = JSON.stringify(items) !== JSON.stringify(tstCache);
+  tstCache = items;
+  try { localStorage.setItem(TST_KEY, JSON.stringify(items)); } catch {}
+  if (changed) renderTst();
+}
+function renderTst() {
+  const el = document.getElementById('tst'); if (!el || !tstCache?.length) return;
+  const set = []; while (set.length < 6) set.push(...tstCache); // enough cards to fill wide screens
+  const card = (x, i, hide) => `<figure class="tst" style="--r:${tilt(i)};--d:${(i % 4) * .7}s"${hide ? ' aria-hidden="true"' : ''} dir="${x.lang === 'ar' ? 'rtl' : 'ltr'}"><span class="q">“</span><blockquote>${esc(x.message)}</blockquote>
+      <figcaption><b>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow"${hide ? ' tabindex="-1"' : ''}>${esc(x.name)} ↗</a>` : esc(x.name)}</b>${x.role ? `<span>${esc(x.role)}</span>` : ''}${x.relation ? `<small>${esc(x.relation)}</small>` : ''}</figcaption></figure>`;
   el.innerHTML = `<div class="wrap">${secHead('05 · ' + (ar() ? 'قالوا عن الشغل' : 'Kind words'), ar() ? 'من ناس اشتغلت معاهم' : 'From people I’ve worked with', '').replace('sec-h rv', 'sec-h rv in')}
-    <div class="tsts" style="--n:${tstCache.length}"><div class="tst-track">${[0, 1].map(k => tstCache.map((x, i) => `<figure class="tst" style="--r:${tilt(i)};--d:${(i % 4) * .7}s"${k ? ' aria-hidden="true"' : ''} dir="${x.lang === 'ar' ? 'rtl' : 'ltr'}"><span class="q">“</span><blockquote>${esc(x.message)}</blockquote>
-      <figcaption><b>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">${esc(x.name)} ↗</a>` : esc(x.name)}</b>${x.role ? `<span>${esc(x.role)}</span>` : ''}${x.relation ? `<small>${esc(x.relation)}</small>` : ''}</figcaption></figure>`).join('')).join('')}</div></div></div>`;
+    <div class="tsts"><div class="tst-track">${[0, 1].map(k => set.map((x, i) => card(x, i, k || i >= tstCache.length)).join('')).join('')}</div></div>
+    <div class="tst-nav"><button type="button" data-d="1" aria-label="${ar() ? 'الرأي اللي قبله' : 'Previous'}">←</button><button type="button" data-d="-1" aria-label="${ar() ? 'الرأي اللي بعده' : 'Next'}">→</button></div></div>`;
   el.hidden = false;
-  el.querySelector('.tsts').addEventListener('click', e => e.target.closest('.tst')?.classList.toggle('open'));
+  tstMarquee(el);
+}
+// Endless row: drifts on its own, stops while hovered, focused, dragged or a card is open; arrows and swipe move it by hand.
+function tstMarquee(el) {
+  tstStop?.();
+  const box = el.querySelector('.tsts'), track = box.querySelector('.tst-track');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, SPEED = 38; // px per second
+  let x = 0, setW = 0, hover = false, drag = null, tween = null, idleUntil = 0, last = performance.now(), raf = 0;
+  const measure = () => { setW = track.scrollWidth / 2; };
+  const wrap = () => { // keep x in (-setW, 0]; shift a running tween/drag by the same amount
+    if (!setW) return; let d = 0;
+    while (x > 0) { x -= setW; d -= setW; } while (x <= -setW) { x += setW; d += setW; }
+    if (d && tween) { tween.from += d; tween.to += d; } if (d && drag) drag.start += d;
+  };
+  const rest = ms => { idleUntil = performance.now() + ms; };
+  const stepW = () => (track.querySelector('.tst')?.offsetWidth || 320) + 22;
+  const frame = t => {
+    if (!document.body.contains(box)) return tstStop?.();
+    const dt = Math.min(64, t - last); last = t;
+    if (tween) { const k = Math.min(1, (t - tween.t0) / 450); x = tween.from + (tween.to - tween.from) * (1 - (1 - k) ** 3); if (k === 1) tween = null; }
+    else if (!reduce && !hover && !drag && t > idleUntil && !box.querySelector('.tst.open')) x -= SPEED * dt / 1000;
+    wrap(); track.style.transform = `translate3d(${x}px,0,0)`;
+    raf = requestAnimationFrame(frame);
+  };
+  const ro = new ResizeObserver(measure); ro.observe(track); measure();
+  box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; box.querySelectorAll('.tst.open').forEach(c => c.classList.remove('open')); } });
+  box.addEventListener('focusin', () => { hover = true; });
+  box.addEventListener('focusout', () => { hover = false; });
+  box.addEventListener('pointerdown', e => { if (e.button === 0) { tween = null; drag = { x0: e.clientX, start: x, moved: false, id: e.pointerId }; } });
+  box.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0;
+    if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; box.setPointerCapture(e.pointerId); box.classList.add('dragging'); }
+    if (drag.moved) x = drag.start + dx;
+  });
+  const end = () => {
+    if (!drag) return;
+    if (drag.moved) box.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+    drag = null; box.classList.remove('dragging'); rest(2500);
+  };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  box.addEventListener('click', e => { const c = e.target.closest('.tst'); if (c && !e.target.closest('a')) { c.classList.toggle('open'); rest(4000); } });
+  el.querySelector('.tst-nav').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const from = tween ? tween.to : x; tween = { from: x, to: from + Number(b.dataset.d) * stepW(), t0: performance.now() }; rest(5000);
+  });
+  raf = requestAnimationFrame(frame);
+  tstStop = () => { cancelAnimationFrame(raf); ro.disconnect(); tstStop = null; };
 }
 function recommendView() {
   const A = ar();
@@ -458,7 +529,7 @@ document.addEventListener('submit', async e => {
   try {
     const r = await fetch('/api/testimonials', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
     if (!r.ok) throw 0;
-    tstCache = null;
+    tstFresh = false;
     f.innerHTML = `<div class="recok"><b>${ar() ? 'وصلت، شكرًا جدًا!' : 'Received — thank you so much!'}</b><p>${ar() ? 'كلامك ظهر دلوقتي في الصفحة الرئيسية.' : 'Your words are now on the home page.'}</p><a class="btn o" href="#">${ar() ? 'شوفها' : 'See it'} →</a></div>`;
   } catch { btn.disabled = false; msg.textContent = ar() ? 'حصلت مشكلة، جرّب تاني.' : 'Something went wrong — please try again.'; }
 });
